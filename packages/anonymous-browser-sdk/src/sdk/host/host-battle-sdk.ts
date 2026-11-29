@@ -246,7 +246,7 @@ class HostRematchRoom implements AnonymousRematchRoom {
       options.receiveEnterRematchRoomPromise;
     this.#unsubscribe = notifyIceConnectionDisconnected(
       this.#connection,
-    ).subscribe((value) => this.#iceConnectionDisconnectedNotifier.next(value));
+    ).subscribe(this.#iceConnectionDisconnectedNotifier);
   }
 
   /** @override */
