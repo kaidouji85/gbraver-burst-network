@@ -10,15 +10,29 @@ import {
   startGBraverBurst,
 } from "gbraver-burst-core";
 import { nanoid } from "nanoid";
-import { from, mergeMap, Observable, Subject, take, takeUntil } from "rxjs";
+import {
+  Observable,
+  ReplaySubject,
+  Subject,
+  Subscription,
+  take,
+  takeUntil,
+} from "rxjs";
 
-import { AbortManager } from "../../abort-controller/abort-manager";
-import { SendCommand } from "../../webrtc/guest/guest-message";
+import { SignalContainer } from "../../abort-controller/signal-container";
+import { isGameEnd } from "../../core/is-game-end";
+import {
+  EnterRematchRoom,
+  SendCommand,
+} from "../../webrtc/guest/guest-message";
 import { sendHostMessage } from "../../webrtc/host/host-message";
 import { receiveSendCommand } from "../../webrtc/host/receive-send-command";
-import { notifyConnectionFailed } from "../../webrtc/notify-connection-failed";
-import { AnonymousBattleSDK } from "../anonymous-battle-sdk";
-import { HostWebRTCConnectionManager } from "./host-webrtc-connection-manager";
+import { receiveEnterRematchRoom } from "../../webrtc/host/recieve-enter-rematch-room";
+import { notifyIceConnectionDisconnected } from "../../webrtc/notify-ice-connection-disconnected";
+import {
+  AnonymousBattleSDK,
+  AnonymousRematchRoom,
+} from "../anonymous-battle-sdk";
 
 /** ホスト側バトルSDK */
 export class HostBattleSDK implements AnonymousBattleSDK {
@@ -31,15 +45,19 @@ export class HostBattleSDK implements AnonymousBattleSDK {
   /** 最新のフローID */
   flowID: string;
   /** Gブレイバーバーストコア */
-  #core: GBraverBurstCore;
-  /** ホスト側のWebRTCコネクションマネージャー */
-  #webRTCConnection: HostWebRTCConnectionManager;
+  readonly #core: GBraverBurstCore;
+  /** WebRTCコネクション */
+  readonly #connection: RTCPeerConnection;
+  /** データチャンネル */
+  readonly #dataChannel: RTCDataChannel;
   /** ゲストからのコマンド受信プロミス */
   #sendCommandPromise: Promise<SendCommand>;
   /** dataChannel.sendの例外通知ストリーム */
-  #sendExceptionSubject: Subject<unknown> = new Subject<unknown>();
-  /** アボート管理オブジェクト */
-  #abortManager: AbortManager;
+  readonly #sendExceptionSubject: Subject<unknown> = new Subject<unknown>();
+  /** アボートシグナル */
+  readonly #signal: AbortSignal;
+  /** 再戦ルーム、バトルが終了したらセットされる */
+  #rematchRoom: AnonymousRematchRoom | null = null;
 
   /**
    * コンストラクタ
@@ -48,17 +66,20 @@ export class HostBattleSDK implements AnonymousBattleSDK {
    * @param options.hostPilotId ホスト側のパイロットID
    * @param options.guestArmdozerId ゲスト側のアームドーザID
    * @param options.guestPilotId ゲスト側のパイロットID
-   * @param options.webRTCConnection ホスト側のWebRTC接続マネージャー
-   * @param options.abortManager アボート管理オブジェクト
+   * @param options.connection WebRTCコネクション
+   * @param options.dataChannel データチャンネル
+   * @param options.signal アボートシグナル
    */
-  constructor(options: {
-    hostArmdozerId: ArmdozerId;
-    hostPilotId: PilotId;
-    guestArmdozerId: ArmdozerId;
-    guestPilotId: PilotId;
-    webRTCConnection: HostWebRTCConnectionManager;
-    abortManager: AbortManager;
-  }) {
+  constructor(
+    options: {
+      hostArmdozerId: ArmdozerId;
+      hostPilotId: PilotId;
+      guestArmdozerId: ArmdozerId;
+      guestPilotId: PilotId;
+      connection: RTCPeerConnection;
+      dataChannel: RTCDataChannel;
+    } & SignalContainer,
+  ) {
     const hostPlayerId = nanoid();
     this.player = {
       playerId: hostPlayerId,
@@ -78,44 +99,69 @@ export class HostBattleSDK implements AnonymousBattleSDK {
     this.#core = startGBraverBurst([this.player, this.enemy]);
     this.initialState = this.#core.stateHistory();
 
-    this.#abortManager = options.abortManager;
-    const { signal } = this.#abortManager.getAbortController();
+    this.#signal = options.signal;
 
     this.flowID = nanoid();
-    this.#webRTCConnection = options.webRTCConnection;
-    this.#sendCommandPromise = this.#webRTCConnection
-      .getOrCreateConnection({ signal })
-      .then(({ dataChannel }) =>
-        receiveSendCommand({ dataChannel, flowID: this.flowID, signal }),
-      );
+    this.#connection = options.connection;
+    this.#dataChannel = options.dataChannel;
+    this.#sendCommandPromise = receiveSendCommand({
+      dataChannel: this.#dataChannel,
+      flowID: this.flowID,
+      signal: this.#signal,
+    });
   }
 
   /** @override */
   async progress(command: Command): Promise<GameState[]> {
-    const { signal } = this.#abortManager.getAbortController();
-    if (signal.aborted) {
-      return Promise.reject(signal.reason);
+    if (this.#signal.aborted) {
+      return Promise.reject(this.#signal.reason);
     }
 
     const sendCommand = await this.#sendCommandPromise;
-    const hostCommand = { playerId: this.player.playerId, command };
     const guestCommand = {
       playerId: this.enemy.playerId,
       command: sendCommand.command,
     };
+    const hostCommand = { playerId: this.player.playerId, command };
     const update = this.#core.progress([hostCommand, guestCommand]);
 
+    if (isGameEnd(update)) {
+      await this.#endGame({ update });
+    } else {
+      await this.#continueGame({ update });
+    }
+    return update;
+  }
+
+  /** @override */
+  suddenlyBattleEndNotifier(): Observable<unknown> {
+    return notifyIceConnectionDisconnected(this.#connection).pipe(
+      takeUntil(this.#sendExceptionSubject),
+      take(1),
+    );
+  }
+
+  /** @override */
+  getRematchRoom(): AnonymousRematchRoom | null {
+    return this.#rematchRoom;
+  }
+
+  /**
+   * ゲームを継続する
+   * @param options オプション
+   * @param options.update ゲームステート更新結果
+   * @returns 処理が完了したら発火するPromise
+   */
+  async #continueGame(options: { update: GameState[] }) {
+    const { update } = options;
     this.flowID = nanoid();
-    const { dataChannel } = await this.#webRTCConnection.getOrCreateConnection({
-      signal,
-    });
     this.#sendCommandPromise = receiveSendCommand({
-      dataChannel,
+      dataChannel: this.#dataChannel,
       flowID: this.flowID,
-      signal,
+      signal: this.#signal,
     });
     try {
-      sendHostMessage(dataChannel, {
+      sendHostMessage(this.#dataChannel, {
         type: "battle-progressed",
         flowID: this.flowID,
         update,
@@ -124,20 +170,124 @@ export class HostBattleSDK implements AnonymousBattleSDK {
       this.#sendExceptionSubject.next(error);
       throw error;
     }
-    return update;
   }
 
   /**
-   * バトル強制終了の通知ストリーム
-   * @returns 通知ストリーム
+   * ゲームを終了する
+   * @param options オプション
+   * @param options.update ゲームステート更新結果
+   * @returns 処理が完了したら発火するPromise
    */
-  suddenlyBattleEndNotifier(): Observable<unknown> {
-    return from(
-      this.#webRTCConnection.getOrCreateConnection().then((v) => v.connection),
-    ).pipe(
-      mergeMap((connection) => notifyConnectionFailed(connection)),
-      takeUntil(this.#sendExceptionSubject),
-      take(1),
-    );
+  async #endGame(options: { update: GameState[] }) {
+    const { update } = options;
+    const rematchRoomID = nanoid();
+    const receiveEnterRematchRoomPromise = receiveEnterRematchRoom({
+      dataChannel: this.#dataChannel,
+      rematchRoomID,
+      signal: this.#signal,
+    });
+    this.#rematchRoom = new HostRematchRoom({
+      rematchRoomID,
+      connection: this.#connection,
+      dataChannel: this.#dataChannel,
+      signal: this.#signal,
+      receiveEnterRematchRoomPromise,
+    });
+    try {
+      sendHostMessage(this.#dataChannel, {
+        type: "battle-end",
+        update,
+        rematchRoomID,
+      });
+    } catch (error) {
+      this.#sendExceptionSubject.next(error);
+      throw error;
+    }
+  }
+}
+
+/** ホスト側再戦ルーム */
+class HostRematchRoom implements AnonymousRematchRoom {
+  /** 再戦ルームID */
+  readonly rematchRoomID: string;
+  /** WebRTCコネクション */
+  readonly #connection: RTCPeerConnection;
+  /** データチャンネル */
+  readonly #dataChannel: RTCDataChannel;
+  /** アボートシグナル */
+  readonly #signal: AbortSignal;
+  /** ゲストが再戦ルームに入室するのを待つPromise */
+  readonly #receiveEnterRematchRoomPromise: Promise<EnterRematchRoom>;
+  /** iceConnectionがdisconnected状態になったことを通知する */
+  readonly #iceConnectionDisconnectedNotifier: ReplaySubject<unknown> =
+    new ReplaySubject<unknown>(1);
+  /** アンサブスクライブ */
+  readonly #unsubscribe: Subscription;
+
+  /**
+   * コンストラクタ
+   * @param options オプション
+   * @param options.rematchRoomID 再戦ルームID
+   * @param options.receiveEnterRematchRoomPromise ゲストが再戦ルームに入室するのを待つPromise
+   */
+  constructor(
+    options: {
+      rematchRoomID: string;
+      connection: RTCPeerConnection;
+      dataChannel: RTCDataChannel;
+      receiveEnterRematchRoomPromise: Promise<EnterRematchRoom>;
+    } & SignalContainer,
+  ) {
+    this.rematchRoomID = options.rematchRoomID;
+    this.#connection = options.connection;
+    this.#dataChannel = options.dataChannel;
+    this.#signal = options.signal;
+    this.#receiveEnterRematchRoomPromise =
+      options.receiveEnterRematchRoomPromise;
+    this.#unsubscribe = notifyIceConnectionDisconnected(
+      this.#connection,
+    ).subscribe(this.#iceConnectionDisconnectedNotifier);
+  }
+
+  /** @override */
+  destructor(): void {
+    this.#unsubscribe.unsubscribe();
+  }
+
+  /** @override */
+  async requestRematch(options: {
+    armdozerId: ArmdozerId;
+    pilotId: PilotId;
+  }): Promise<AnonymousBattleSDK> {
+    const { armdozerId: hostArmdozerId, pilotId: hostPilotId } = options;
+    if (this.#signal.aborted) {
+      return Promise.reject(this.#signal.reason);
+    }
+
+    const enterRematchRoom = await this.#receiveEnterRematchRoomPromise;
+    const { armdozerId: guestArmdozerId, pilotId: guestPilotId } =
+      enterRematchRoom;
+    const battleSDK = new HostBattleSDK({
+      connection: this.#connection,
+      dataChannel: this.#dataChannel,
+      signal: this.#signal,
+      hostArmdozerId,
+      hostPilotId,
+      guestArmdozerId,
+      guestPilotId,
+    });
+    sendHostMessage(this.#dataChannel, {
+      type: "battle-start",
+      flowID: battleSDK.flowID,
+      hostPlayer: battleSDK.player,
+      guestPlayer: battleSDK.enemy,
+      update: battleSDK.initialState,
+    });
+    return battleSDK;
+  }
+
+  /** @override */
+  opponentCancelledRematchNotifier(): Observable<unknown> {
+    return this.#iceConnectionDisconnectedNotifier;
   }
 }

@@ -51,8 +51,27 @@ export const SendCommandSchema = z.object({
   command: CommandSchema,
 });
 
+/** 再戦ルームに入室する */
+export type EnterRematchRoom = {
+  type: "enter-rematch-room";
+  /** 再戦ルームID */
+  rematchRoomID: string;
+  /** 選択したアームドーザーのID */
+  armdozerId: ArmdozerId;
+  /** 選択したパイロットのID */
+  pilotId: PilotId;
+};
+
+/** EnterRematchRoom zod のスキーマ */
+export const EnterRematchRoomSchema = z.object({
+  type: z.literal("enter-rematch-room"),
+  rematchRoomID: z.string(),
+  armdozerId: z.string(),
+  pilotId: z.string(),
+});
+
 /** ゲストから送信されるメッセージ */
-export type GuestMessage = Pong | SendPlayer | SendCommand;
+export type GuestMessage = Pong | SendPlayer | SendCommand | EnterRematchRoom;
 
 /**
  * ゲストメッセージをホストに送信する

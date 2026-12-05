@@ -1,12 +1,28 @@
-import { Command, GameState, Player } from "gbraver-burst-core";
-import { from, mergeMap, Observable, Subject, take, takeUntil } from "rxjs";
+import {
+  ArmdozerId,
+  Command,
+  GameState,
+  PilotId,
+  Player,
+} from "gbraver-burst-core";
+import {
+  Observable,
+  ReplaySubject,
+  Subject,
+  Subscription,
+  take,
+  takeUntil,
+} from "rxjs";
 
-import { AbortManager } from "../../abort-controller/abort-manager";
+import { SignalContainer } from "../../abort-controller/signal-container";
 import { sendGuestMessage } from "../../webrtc/guest/guest-message";
-import { receiveBattleProgressed } from "../../webrtc/guest/receive-battle-progressed";
-import { notifyConnectionFailed } from "../../webrtc/notify-connection-failed";
-import { AnonymousBattleSDK } from "../anonymous-battle-sdk";
-import { GuestWebRTCConnectionManager } from "./guest-webrtc-connection-manager";
+import { receiveBattleStart } from "../../webrtc/guest/receive-battle-start";
+import { receiveBattleUpdate } from "../../webrtc/guest/receive-battle-update";
+import { notifyIceConnectionDisconnected } from "../../webrtc/notify-ice-connection-disconnected";
+import {
+  AnonymousBattleSDK,
+  AnonymousRematchRoom,
+} from "../anonymous-battle-sdk";
 
 /** ゲスト側バトルSDK */
 export class GuestBattleSDK implements AnonymousBattleSDK {
@@ -18,12 +34,16 @@ export class GuestBattleSDK implements AnonymousBattleSDK {
   initialState: GameState[];
   /** 最新のフローID */
   flowID: string;
-  /** ホストのWebRTCコネクションマネージャー */
-  #webRTCConnection: GuestWebRTCConnectionManager;
+  /** WebRTCコネクション */
+  readonly #connection: RTCPeerConnection;
+  /** データチャネル */
+  readonly #dataChannel: RTCDataChannel;
   /** dataChannel.sendの例外通知ストリーム */
-  #sendExceptionSubject: Subject<unknown> = new Subject<unknown>();
-  /** アボート管理オブジェクト */
-  #abortManager: AbortManager;
+  readonly #sendExceptionSubject: Subject<unknown> = new Subject<unknown>();
+  /** アボートシグナル */
+  #signal: AbortSignal;
+  /** 再戦ルーム、バトルが終了したらセットされる */
+  #rematchRoom: AnonymousRematchRoom | null = null;
 
   /**
    * コンストラクタ
@@ -32,41 +52,42 @@ export class GuestBattleSDK implements AnonymousBattleSDK {
    * @param options.guestPlayer ゲスト側のプレイヤー情報
    * @param options.initialState ゲームの初期状態
    * @param options.initialFlowID 初期のフローID
-   * @param options.webRTCConnection ホストのWebRTCコネクションマネージャー
-   * @param options.abortManager アボート管理オブジェクト
+   * @param options.connection WebRTCコネクション
+   * @param options.dataChannel データチャネル
+   * @param options.signal アボートシグナル
    */
-  constructor(options: {
-    hostPlayer: Player;
-    guestPlayer: Player;
-    initialState: GameState[];
-    initialFlowID: string;
-    webRTCConnection: GuestWebRTCConnectionManager;
-    abortManager: AbortManager;
-  }) {
+  constructor(
+    options: {
+      hostPlayer: Player;
+      guestPlayer: Player;
+      initialState: GameState[];
+      initialFlowID: string;
+      connection: RTCPeerConnection;
+      dataChannel: RTCDataChannel;
+    } & SignalContainer,
+  ) {
     this.player = options.guestPlayer;
     this.enemy = options.hostPlayer;
     this.initialState = options.initialState;
     this.flowID = options.initialFlowID;
-    this.#webRTCConnection = options.webRTCConnection;
-    this.#abortManager = options.abortManager;
+    this.#connection = options.connection;
+    this.#dataChannel = options.dataChannel;
+    this.#signal = options.signal;
   }
 
   /** @override */
   async progress(command: Command): Promise<GameState[]> {
-    const { signal } = this.#abortManager.getAbortController();
-    if (signal.aborted) {
-      return Promise.reject(signal.reason);
+    if (this.#signal.aborted) {
+      return Promise.reject(this.#signal.reason);
     }
 
-    const dataChannel = await this.#webRTCConnection.getOrCreateConnection({
-      signal,
-    }).dataChannelPromise;
-    const battleProgressedPromise = receiveBattleProgressed({
-      dataChannel,
-      signal,
+    const battleUpdatePromise = receiveBattleUpdate({
+      dataChannel: this.#dataChannel,
+      signal: this.#signal,
     });
+
     try {
-      sendGuestMessage(dataChannel, {
+      sendGuestMessage(this.#dataChannel, {
         type: "send-command",
         flowID: this.flowID,
         command,
@@ -75,19 +96,114 @@ export class GuestBattleSDK implements AnonymousBattleSDK {
       this.#sendExceptionSubject.next(error);
       throw error;
     }
-    const battleProgressed = await battleProgressedPromise;
-    this.flowID = battleProgressed.flowID;
-    return battleProgressed.update;
+
+    const battleUpdate = await battleUpdatePromise;
+    if (battleUpdate.type === "battle-progressed") {
+      this.flowID = battleUpdate.flowID;
+    } else if (battleUpdate.type === "battle-end") {
+      const { rematchRoomID } = battleUpdate;
+      this.#rematchRoom = new GuestRematchRoom({
+        rematchRoomID,
+        connection: this.#connection,
+        dataChannel: this.#dataChannel,
+        signal: this.#signal,
+      });
+    }
+
+    return battleUpdate.update;
   }
 
   /** @override */
   suddenlyBattleEndNotifier(): Observable<unknown> {
-    return from(
-      this.#webRTCConnection.getOrCreateConnection().connectionPromise,
-    ).pipe(
-      mergeMap((connection) => notifyConnectionFailed(connection)),
+    return notifyIceConnectionDisconnected(this.#connection).pipe(
       takeUntil(this.#sendExceptionSubject),
       take(1),
     );
+  }
+
+  /** @override */
+  getRematchRoom(): AnonymousRematchRoom | null {
+    return this.#rematchRoom;
+  }
+}
+
+/** ゲスト側再戦ルーム */
+class GuestRematchRoom implements AnonymousRematchRoom {
+  /** 再戦ルームID */
+  readonly rematchRoomID: string;
+  /** WebRTCコネクション */
+  readonly #connection: RTCPeerConnection;
+  /** データチャネル */
+  readonly #dataChannel: RTCDataChannel;
+  /** アボートシグナル */
+  readonly #signal: AbortSignal;
+  /** iceConnectionがdisconnected状態になったことを通知する */
+  readonly #iceConnectionDisconnectedNotifier: ReplaySubject<unknown> =
+    new ReplaySubject<unknown>(1);
+  readonly #unsubscribe: Subscription;
+
+  /**
+   * コンストラクタ
+   * @param options オプション
+   * @param options.rematchRoomID 再戦ルームID
+   * @param options.connection WebRTCコネクション
+   * @param options.dataChannel データチャネル
+   * @param options.signal アボートシグナル
+   */
+  constructor(
+    options: {
+      rematchRoomID: string;
+      connection: RTCPeerConnection;
+      dataChannel: RTCDataChannel;
+    } & SignalContainer,
+  ) {
+    this.rematchRoomID = options.rematchRoomID;
+    this.#connection = options.connection;
+    this.#dataChannel = options.dataChannel;
+    this.#signal = options.signal;
+    this.#unsubscribe = notifyIceConnectionDisconnected(
+      this.#connection,
+    ).subscribe(this.#iceConnectionDisconnectedNotifier);
+  }
+
+  /** @override */
+  destructor(): void {
+    this.#unsubscribe.unsubscribe();
+  }
+
+  /** @override */
+  async requestRematch(options: {
+    armdozerId: ArmdozerId;
+    pilotId: PilotId;
+  }): Promise<AnonymousBattleSDK> {
+    const { armdozerId, pilotId } = options;
+    if (this.#signal.aborted) {
+      return Promise.reject(this.#signal.reason);
+    }
+
+    sendGuestMessage(this.#dataChannel, {
+      type: "enter-rematch-room",
+      rematchRoomID: this.rematchRoomID,
+      armdozerId,
+      pilotId,
+    });
+    const battleStart = await receiveBattleStart({
+      dataChannel: this.#dataChannel,
+      signal: this.#signal,
+    });
+    return new GuestBattleSDK({
+      hostPlayer: battleStart.hostPlayer,
+      guestPlayer: battleStart.guestPlayer,
+      initialState: battleStart.update,
+      initialFlowID: battleStart.flowID,
+      connection: this.#connection,
+      dataChannel: this.#dataChannel,
+      signal: this.#signal,
+    });
+  }
+
+  /** @override */
+  opponentCancelledRematchNotifier(): Observable<unknown> {
+    return this.#iceConnectionDisconnectedNotifier;
   }
 }
