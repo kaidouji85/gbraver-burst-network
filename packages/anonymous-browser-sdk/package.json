@@ -18,7 +18,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-jest": "^29.18.2",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "gbraver-burst-core": "^1.46.0",
+    "gbraver-burst-core": "^1.48.0",
     "jest": "^30.5.2",
     "npm-run-all": "^4.1.5",
     "prettier": "^3.10.3",

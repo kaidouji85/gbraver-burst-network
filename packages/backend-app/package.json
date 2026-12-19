@@ -11,7 +11,7 @@
     "@aws-sdk/signature-v4-crt": "^3.1194.0",
     "aws-jwt-verify": "^5.2.1",
     "dotenv": "^18.0.10",
-    "gbraver-burst-core": "^1.46.0",
+    "gbraver-burst-core": "^1.48.0",
     "nanoid": "^6.0.2",
     "ramda": "^0.32.0",
     "uuid": "^14.0.3",
