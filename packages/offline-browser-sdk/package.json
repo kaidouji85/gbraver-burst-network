@@ -14,14 +14,14 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "gbraver-burst-core": "^1.45.0",
+    "gbraver-burst-core": "^1.46.0",
     "npm-run-all": "^4.1.5",
-    "prettier": "3.10.2",
-    "rimraf": "^6.1.4",
-    "ts-loader": "^9.6.2",
-    "typescript-eslint": "^8.75.0",
+    "prettier": "3.10.3",
+    "rimraf": "^6.1.5",
+    "ts-loader": "^10.0.0",
+    "typescript-eslint": "^8.76.0",
     "zod": "^4.6.7"
   },
   "files": [
@@ -37,7 +37,7 @@
   "license": "MIT",
   "main": "lib/index.js",
   "peerDependencies": {
-    "gbraver-burst-core": "^1.45.0",
+    "gbraver-burst-core": "^1.46.0",
     "zod": "^4.6.7"
   },
   "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/offline-browser-sdk",
