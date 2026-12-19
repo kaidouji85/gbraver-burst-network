@@ -1,5 +1,13 @@
 # @gbraver-burst-network/local-webrtc-stub
 
+## 3.1.1
+
+### Patch Changes
+
+- 依存ライブラリをアップデート
+- Updated dependencies
+  - @gbraver-burst-network/anonymous-browser-sdk@3.1.1
+
 ## 3.1.0
 
 ### Minor Changes

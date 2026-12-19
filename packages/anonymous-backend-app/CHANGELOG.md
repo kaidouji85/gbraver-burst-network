@@ -1,5 +1,11 @@
 # @gbraver-burst-network/ws-signal
 
+## 3.1.1
+
+### Patch Changes
+
+- 依存ライブラリをアップデート
+
 ## 3.1.0
 
 ### Minor Changes
