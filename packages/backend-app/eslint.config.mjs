@@ -9,7 +9,6 @@ export default defineConfig(
     ignores: [
       "node_modules/*",
       "coverage/*",
-      ".webpack/*",
       ".build/*",
       ".serverless/*",
     ],
