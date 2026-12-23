@@ -1,14 +1,15 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  root: "src",
+  optimizeDeps: {
+    include: ["@gbraver-burst-network/offline-browser-sdk"],
+  },
   server: {
     host: "0.0.0.0",
     port: 8080,
   },
   build: {
-    outDir: "../build",
-    emptyOutDir: true,
+    outDir: "build",
     commonjsOptions: {
       include: [/node_modules/, /\/lib\/.*\.js$/],
       transformMixedEsModules: true,
