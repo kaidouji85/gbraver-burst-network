@@ -17,10 +17,11 @@ import { PrivateMatchRoomPlayer } from "./use-case/private-match-room-player";
 import { PrivateMatchRoomPlayerRematch } from "./use-case/private-match-room-player-rematch";
 import { UseCase } from "./use-case/use-case";
 
-const COGNITO_USER_POOL_ID = process.env.COGNITO_USER_POOL_ID ?? "";
-const COGNITO_CLIENT_ID = process.env.COGNITO_CLIENT_ID ?? "";
-const COGNITO_HOSTED_UI_DOMAIN = process.env.COGNITO_HOSTED_UI_DOMAIN ?? "";
-const WEBSOCKET_API_URL = process.env.WEBSOCKET_API_URL ?? "";
+const COGNITO_USER_POOL_ID = import.meta.env.VITE_COGNITO_USER_POOL_ID ?? "";
+const COGNITO_CLIENT_ID = import.meta.env.VITE_COGNITO_CLIENT_ID ?? "";
+const COGNITO_HOSTED_UI_DOMAIN =
+  import.meta.env.VITE_COGNITO_HOSTED_UI_DOMAIN ?? "";
+const WEBSOCKET_API_URL = import.meta.env.VITE_WEBSOCKET_API_URL ?? "";
 
 window.onload = async () => {
   initializeBrowserSDK({

@@ -6,13 +6,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   {
-    ignores: [
-      "node_modules/*",
-      "coverage/*",
-      ".webpack/*",
-      ".serverless/*",
-      "*webpack.config.js",
-    ],
+    ignores: ["node_modules/*", "coverage/*", ".build/*", ".serverless/*"],
   },
   eslint.configs.recommended,
   tseslint.configs.recommended,
