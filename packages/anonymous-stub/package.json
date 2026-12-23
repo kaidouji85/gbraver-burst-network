@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@gbraver-burst-network/anonymous-browser-sdk": "3.1.1",
-    "dotenv": "^18.0.10",
     "gbraver-burst-core": "^1.48.0"
   },
   "devDependencies": {
@@ -17,16 +16,12 @@
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "html-webpack-plugin": "^5.6.8",
     "http-server": "^14.1.1",
     "npm-run-all": "^4.1.5",
     "prettier": "3.10.3",
     "rimraf": "^6.1.5",
-    "ts-loader": "9.6.2",
     "typescript-eslint": "^8.76.0",
-    "webpack": "^5.114.1",
-    "webpack-cli": "^7.3.3",
-    "webpack-dev-server": "^6.4.1"
+    "vite": "^7.2.4"
   },
   "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-stub",
   "keywords": [
@@ -45,13 +40,13 @@
     "code-format": "prettier . --write",
     "code-format-check": "prettier . --check",
     "dependency-check": "depcruise src",
-    "dev-server": "webpack serve",
+    "dev-server": "vite",
     "lint": "eslint .",
     "lint-fix": "eslint --fix .",
     "serve": "http-server build -p 8080 -c-1",
     "start": "run-s clean dev-server",
     "start:production": "run-s build serve",
-    "transpile": "webpack --mode=production",
+    "transpile": "vite build",
     "type-check": "tsc --noEmit"
   }
 }

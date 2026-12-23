@@ -11,11 +11,12 @@ import { HostPlayerRematch } from "./use-case/host-player-rematch";
 import { UseCase } from "./use-case/use-case";
 
 /** WebSocketシグナルサーバーのURL */
-const WS_SIGNAL_SERVER_URL = process.env.WS_SIGNAL_SERVER_URL || "";
+const WS_SIGNAL_SERVER_URL = import.meta.env.VITE_WS_SIGNAL_SERVER_URL || "";
 /** 匿名バックエンドREST APIのURL */
-const ANONYMOUS_BACKEND_API_URL = process.env.ANONYMOUS_BACKEND_API_URL || "";
+const ANONYMOUS_BACKEND_API_URL =
+  import.meta.env.VITE_ANONYMOUS_BACKEND_API_URL || "";
 /** coturnサーバーのドメイン名 */
-const COTURN_DOMAIN_NAME = process.env.COTURN_DOMAIN_NAME || "";
+const COTURN_DOMAIN_NAME = import.meta.env.VITE_COTURN_DOMAIN_NAME || "";
 
 /**
  * ユースケースセレクターを取得する
