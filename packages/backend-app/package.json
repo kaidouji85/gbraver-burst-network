@@ -34,20 +34,18 @@
     "rimraf": "^6.1.5",
     "serverless": "^4.50.0",
     "ts-jest": "^29.4.15",
-    "ts-loader": "9.6.2",
     "typescript-eslint": "^8.76.0",
-    "webpack": "^5.114.1",
-    "webpack-cli": "^7.3.3"
+    "vite": "^7.3.8"
   },
   "license": "MIT",
   "private": true,
   "scripts": {
     "build": "run-s clean transpile",
-    "build:match-make": "run-s clean:webpack transpile:match-make",
+    "build:match-make": "run-s clean:match-make transpile:match-make",
     "build:sls": "run-s clean:sls transpile:sls",
     "clean": "run-s clean:*",
     "clean:sls": "rimraf .serverless",
-    "clean:webpack": "rimraf .webpack",
+    "clean:match-make": "rimraf .build",
     "code-format": "prettier . --write",
     "code-format-check": "prettier . --check",
     "coverage": "jest --coverage",
@@ -56,11 +54,11 @@
     "dependency-check:test": "depcruise test",
     "lint": "eslint .",
     "lint-fix": "eslint --fix .",
-    "serve:match-make": "node .webpack/match-making-polling.js",
+    "serve:match-make": "node .build/match-making-polling.js",
     "start:match-make": "run-s build:match-make serve:match-make",
     "test": "jest",
     "transpile": "run-s transpile:*",
-    "transpile:match-make": "webpack --config matchMake.webpack.config.js",
+    "transpile:match-make": "vite build --config matchMake.vite.config.mjs",
     "transpile:sls": "sls package",
     "type-check": "tsc --noEmit"
   }
