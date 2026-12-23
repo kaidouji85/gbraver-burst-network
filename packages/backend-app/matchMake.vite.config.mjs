@@ -1,10 +1,10 @@
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { defineConfig } from "vite";
 
-const projectDirectory = path.dirname(fileURLToPath(import.meta.url));
+/** monorepoプロジェクトルートの絶対パス */
+const projectDirectory = import.meta.dirname;
 
+/** vite設定 */
 export default defineConfig({
   ssr: {
     noExternal: true,
