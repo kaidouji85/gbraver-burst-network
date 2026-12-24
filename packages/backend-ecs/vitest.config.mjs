@@ -5,7 +5,6 @@ export default defineConfig({
     environment: "node",
     globals: true,
     include: ["test/**/*.test.ts"],
-    testTimeout: 30_000,
     coverage: {
       reportsDirectory: "coverage",
       reporter: [["lcov", { projectRoot: "../../" }]],
