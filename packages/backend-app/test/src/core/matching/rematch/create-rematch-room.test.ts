@@ -7,7 +7,7 @@ import {
   REMATCH_ROOM_TTL_SECONDS,
 } from "../../../../../src/core/matching/rematch/create-rematch-room";
 
-vi.mock("nanoid", () => ({
+vi.mock(import("nanoid"), () => ({
   nanoid: vi.fn(),
 }));
 

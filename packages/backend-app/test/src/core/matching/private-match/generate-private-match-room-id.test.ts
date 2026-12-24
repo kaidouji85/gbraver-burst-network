@@ -2,7 +2,7 @@ import * as crypto from "crypto";
 
 import { generatePrivateMatchRoomID } from "../../../../../src/core/matching/private-match/generate-private-match-room-id";
 
-vi.mock("crypto", () => ({
+vi.mock(import("crypto"), () => ({
   randomInt: vi.fn(),
 }));
 

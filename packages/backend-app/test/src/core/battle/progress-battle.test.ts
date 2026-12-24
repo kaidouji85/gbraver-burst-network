@@ -15,7 +15,7 @@ const { uuidv4 } = vi.hoisted(() => ({
   uuidv4: vi.fn<() => string>(),
 }));
 
-vi.mock("uuid", () => ({ v4: uuidv4 }));
+vi.mock(import("uuid"), () => ({ v4: uuidv4 }));
 
 /** 攻撃側プレイヤー */
 const attacker: BattlePlayer = {
