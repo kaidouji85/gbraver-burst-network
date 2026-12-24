@@ -14,3 +14,5 @@ npm ci
 # デフォルトなら http://localhost:3000 で起動
 npm start
 ```
+
+`npm start` では型チェックを行いません。型チェックは `npm run type-check` で実行してください。
