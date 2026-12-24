@@ -5,14 +5,17 @@ import {
   EMPTY_PLAYER,
   startGBraverBurst,
 } from "gbraver-burst-core";
-import { v4 as uuidv4 } from "uuid";
 
 import { Battle, BattlePlayer } from "../../../../src/core/battle/battle";
 import { BattleCommand } from "../../../../src/core/battle/battle-command";
 import { progressBattle } from "../../../../src/core/battle/progress-battle";
 import { mockUniqUUID } from "../../../mock-unique-uuid";
 
-jest.mock("uuid");
+const { uuidv4 } = vi.hoisted(() => ({
+  uuidv4: vi.fn<() => string>(),
+}));
+
+vi.mock(import("uuid"), () => ({ v4: uuidv4 }));
 
 /** 攻撃側プレイヤー */
 const attacker: BattlePlayer = {
@@ -70,11 +73,11 @@ const createDefenderCommand = (command: Command): BattleCommand => ({
 });
 
 beforeEach(() => {
-  (uuidv4 as jest.Mock).mockImplementation(mockUniqUUID());
+  uuidv4.mockImplementation(mockUniqUUID());
 });
 
 afterEach(() => {
-  (uuidv4 as jest.Mock).mockReset();
+  uuidv4.mockReset();
 });
 
 test("バトル進行の結果、バトル継続となる", () => {

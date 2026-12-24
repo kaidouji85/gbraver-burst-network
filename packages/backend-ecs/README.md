@@ -31,8 +31,8 @@ npx cdk deploy
 # ユニットテスト実行
 npm test
 
-# スナップショット
-npx jest -u
+# スナップショット更新
+npx vitest run -u
 ```
 
 ## 脆弱性チェック

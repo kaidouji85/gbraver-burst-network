@@ -1,19 +1,22 @@
 import { ArmdozerIds, PilotIds } from "gbraver-burst-core";
-import { v4 as uuidv4 } from "uuid";
 
 import { BattleEntry } from "../../../../../src/core/matching/battle-entry";
 import { Rematching } from "../../../../../src/core/matching/rematch/rematch-make";
 import { startRematch } from "../../../../../src/core/matching/rematch/start-rematch";
 import { mockUniqUUID } from "../../../../mock-unique-uuid";
 
-jest.mock("uuid");
+const { uuidv4 } = vi.hoisted(() => ({
+  uuidv4: vi.fn<() => string>(),
+}));
+
+vi.mock(import("uuid"), () => ({ v4: uuidv4 }));
 
 beforeEach(() => {
-  (uuidv4 as jest.Mock).mockImplementation(mockUniqUUID());
+  uuidv4.mockImplementation(mockUniqUUID());
 });
 
 afterEach(() => {
-  (uuidv4 as jest.Mock).mockReset();
+  uuidv4.mockReset();
 });
 
 /** 再戦参加プレイヤー1 */

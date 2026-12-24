@@ -7,12 +7,12 @@ import {
   REMATCH_ROOM_TTL_SECONDS,
 } from "../../../../../src/core/matching/rematch/create-rematch-room";
 
-jest.mock("nanoid", () => ({
-  nanoid: jest.fn(),
+vi.mock(import("nanoid"), () => ({
+  nanoid: vi.fn(),
 }));
 
 afterEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });
 
 /** ホストプレイヤー */
@@ -39,8 +39,8 @@ const battle: Battle<BattlePlayer> = {
 };
 
 test("バトルから再戦ルームが正しく生成できる", () => {
-  jest.spyOn(Date, "now").mockReturnValue(1_600_000_000_000);
-  jest.mocked(nanoid).mockReturnValue("mocked-room-id");
+  vi.spyOn(Date, "now").mockReturnValue(1_600_000_000_000);
+  vi.mocked(nanoid).mockReturnValue("mocked-room-id");
   expect(createRematchRoom(battle)).toEqual({
     roomID: "mocked-room-id",
     hostUserID: hostPlayer.userID,
