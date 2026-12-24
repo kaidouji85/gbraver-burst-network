@@ -15,18 +15,18 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/jest": "^30.0.0",
     "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
     "aws-cdk": "2.1151.0",
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "jest": "^30.5.2",
     "npm-run-all": "^4.1.5",
     "prettier": "3.10.3",
-    "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   },
   "license": "MIT",
   "private": true,
@@ -36,14 +36,14 @@
     "clean": "tsc --build --clean",
     "code-format": "prettier . --write",
     "code-format-check": "prettier . --check",
-    "coverage": "jest --coverage",
+    "coverage": "vitest run --coverage",
     "dependency-check": "run-s dependency-check:*",
     "dependency-check:bin": "depcruise bin",
     "dependency-check:lib": "depcruise lib",
     "dependency-check:test": "depcruise test",
     "lint": "eslint .",
     "lint-fix": "eslint --fix .",
-    "test": "jest",
+    "test": "vitest run",
     "watch": "tsc -w"
   }
 }

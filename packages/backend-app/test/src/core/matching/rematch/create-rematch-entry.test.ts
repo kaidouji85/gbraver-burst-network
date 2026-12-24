@@ -6,12 +6,12 @@ import {
 } from "../../../../../src/core/matching/rematch/create-rematch-entry";
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 test("再戦エントリを正しく生成できる", () => {
   const now = 1_600_000_000_000;
-  jest.spyOn(Date, "now").mockReturnValue(now);
+  vi.spyOn(Date, "now").mockReturnValue(now);
 
   expect(
     createRematchEntry({

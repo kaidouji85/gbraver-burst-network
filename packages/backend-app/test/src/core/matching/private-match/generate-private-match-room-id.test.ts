@@ -2,8 +2,8 @@ import * as crypto from "crypto";
 
 import { generatePrivateMatchRoomID } from "../../../../../src/core/matching/private-match/generate-private-match-room-id";
 
-jest.mock("crypto", () => ({
-  randomInt: jest.fn(),
+vi.mock("crypto", () => ({
+  randomInt: vi.fn(),
 }));
 
 /**
@@ -16,7 +16,7 @@ jest.mock("crypto", () => ({
  * @param indexes 返すインデックスの配列
  */
 const kanaIndexes = (...indexes: number[]) =>
-  jest.mocked(crypto.randomInt).mockImplementation(() => {
+  vi.mocked(crypto.randomInt).mockImplementation(() => {
     const index = indexes.shift();
     if (index === undefined) {
       throw new Error("randomInt is called more times than expected");
@@ -26,7 +26,7 @@ const kanaIndexes = (...indexes: number[]) =>
   });
 
 afterEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });
 
 test("NGワードを含まないルームIDを返す", () => {

@@ -1,5 +1,4 @@
 import { ArmdozerIds, PilotIds } from "gbraver-burst-core";
-import { v4 as uuidv4 } from "uuid";
 
 import { BattleEntry } from "../../../../../src/core/matching/battle-entry";
 import { PrivateMatchEntry } from "../../../../../src/core/matching/private-match/private-match-entry";
@@ -7,7 +6,11 @@ import { PrivateMatching } from "../../../../../src/core/matching/private-match/
 import { startPrivateMatch } from "../../../../../src/core/matching/private-match/start-private-match";
 import { mockUniqUUID } from "../../../../mock-unique-uuid";
 
-jest.mock("uuid");
+const { uuidv4 } = vi.hoisted(() => ({
+  uuidv4: vi.fn<() => string>(),
+}));
+
+vi.mock("uuid", () => ({ v4: uuidv4 }));
 
 /** テスト用ルームID */
 const roomID = "test-room-id";
@@ -54,11 +57,11 @@ const entries: PrivateMatchEntry[] = [user1Entry, user2Entry, user3Entry];
 const matching: PrivateMatching = [ownerEntry, user2Entry];
 
 beforeEach(() => {
-  (uuidv4 as jest.Mock).mockImplementation(mockUniqUUID());
+  uuidv4.mockImplementation(mockUniqUUID());
 });
 
 afterEach(() => {
-  (uuidv4 as jest.Mock).mockReset();
+  uuidv4.mockReset();
 });
 
 test("正しくプライベートマッチを開始できる", () => {
