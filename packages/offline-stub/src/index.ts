@@ -2,13 +2,7 @@ import {
   createOfflineBrowserSDK,
   OfflineBattleSDK,
 } from "@gbraver-burst-network/offline-browser-sdk";
-import {
-  Armdozers,
-  Command,
-  CommandSchema,
-  Pilots,
-  Selectable,
-} from "gbraver-burst-core";
+import { Armdozers, Command, CommandSchema, Pilots, Selectable } from "gbraver-burst-core";
 
 /** バックエンドURL */
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
@@ -17,8 +11,7 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
  * アームドーザのセレクターを取得する
  * @returns アームドーザのセレクター
  */
-const getArmdozerSelector = () =>
-  document.getElementById("armdozer") as HTMLSelectElement;
+const getArmdozerSelector = () => document.getElementById("armdozer") as HTMLSelectElement;
 
 /**
  * アームドーザの選択肢を更新する
@@ -37,8 +30,7 @@ const updateArmdozerOptions = () => {
  * パイロットのセレクターを取得する
  * @returns パイロットのセレクター
  */
-const getPilotSelector = () =>
-  document.getElementById("pilot") as HTMLSelectElement;
+const getPilotSelector = () => document.getElementById("pilot") as HTMLSelectElement;
 
 /**
  * パイロットの選択肢を更新する
@@ -90,9 +82,7 @@ const showCommands = () => {
  * @returns 選択されているコマンド
  */
 const getSelectedCommand = (): Command => {
-  const commandSelector = document.getElementById(
-    "command-selector",
-  ) as HTMLSelectElement;
+  const commandSelector = document.getElementById("command-selector") as HTMLSelectElement;
   if (!commandSelector) {
     throw new Error("Command selector not found");
   }
@@ -107,9 +97,7 @@ const getSelectedCommand = (): Command => {
  * @param selectable 選択可能なコマンド
  */
 const updateCommands = (selectable: Selectable) => {
-  const commandSelector = document.getElementById(
-    "command-selector",
-  ) as HTMLSelectElement;
+  const commandSelector = document.getElementById("command-selector") as HTMLSelectElement;
   commandSelector.innerHTML = "";
   selectable.command.forEach((command) => {
     const option = document.createElement("option");
@@ -147,17 +135,13 @@ window.onload = () => {
     });
 
     console.log("matched", battleSDK);
-    const inputCommand = battleSDK.initialState.findLast(
-      (s) => s.effect.name === "InputCommand",
-    );
+    const inputCommand = battleSDK.initialState.findLast((s) => s.effect.name === "InputCommand");
     if (inputCommand?.effect.name !== "InputCommand") {
       return;
     }
 
     const playerId = battleSDK.player.playerId;
-    const commands = inputCommand.effect.players.find(
-      (p) => p.playerId === playerId,
-    );
+    const commands = inputCommand.effect.players.find((p) => p.playerId === playerId);
     if (commands?.selectable) {
       updateCommands(commands);
       showCommands();
@@ -167,48 +151,46 @@ window.onload = () => {
   /**
    * コマンド送信ボタンのクリックイベント
    */
-  document
-    .getElementById("send-command")
-    ?.addEventListener("click", async () => {
-      hiddenCommands();
-      if (!battleSDK) {
+  document.getElementById("send-command")?.addEventListener("click", async () => {
+    hiddenCommands();
+    if (!battleSDK) {
+      return;
+    }
+
+    let lastCommand = getSelectedCommand();
+    const maxPollingAttempts = 100;
+    for (let i = 0; i < maxPollingAttempts; i++) {
+      const updatedStateHistory = await battleSDK.progress(lastCommand);
+      console.log("game progressed", updatedStateHistory);
+      const lastState = updatedStateHistory.at(-1);
+
+      if (lastState?.effect.name === "GameEnd") {
+        hiddenCommands();
+        enableSelector();
+        sdk.closeConnection();
         return;
       }
 
-      let lastCommand = getSelectedCommand();
-      const maxPollingAttempts = 100;
-      for (let i = 0; i < maxPollingAttempts; i++) {
-        const updatedStateHistory = await battleSDK.progress(lastCommand);
-        console.log("game progressed", updatedStateHistory);
-        const lastState = updatedStateHistory.at(-1);
-
-        if (lastState?.effect.name === "GameEnd") {
-          hiddenCommands();
-          enableSelector();
-          sdk.closeConnection();
-          return;
-        }
-
-        if (lastState?.effect.name !== "InputCommand") {
-          return;
-        }
-
-        const commands = lastState.effect.players.find(
-          (p) => p.playerId === battleSDK?.player.playerId,
-        );
-        if (!commands) {
-          return;
-        }
-
-        if (commands.selectable) {
-          updateCommands(commands);
-          showCommands();
-          return;
-        }
-
-        lastCommand = commands.nextTurnCommand;
+      if (lastState?.effect.name !== "InputCommand") {
+        return;
       }
-    });
+
+      const commands = lastState.effect.players.find(
+        (p) => p.playerId === battleSDK?.player.playerId,
+      );
+      if (!commands) {
+        return;
+      }
+
+      if (commands.selectable) {
+        updateCommands(commands);
+        showCommands();
+        return;
+      }
+
+      lastCommand = commands.nextTurnCommand;
+    }
+  });
 
   /**
    * エラーが発生した時の処理

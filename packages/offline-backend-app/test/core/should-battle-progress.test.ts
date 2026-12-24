@@ -9,10 +9,7 @@ import { shouldBattleProgress } from "../../src/core/should-battle-progress";
  * @param flowId フローID
  * @returns BattleCommand型のテストデータ
  */
-const createBattleCommand = (
-  playerId: PlayerId,
-  flowId: string,
-): BattleCommand => ({
+const createBattleCommand = (playerId: PlayerId, flowId: string): BattleCommand => ({
   playerId,
   flowId,
   command: { type: "BATTERY_COMMAND", battery: 1 },

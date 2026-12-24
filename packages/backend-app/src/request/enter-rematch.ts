@@ -1,10 +1,7 @@
 import { ArmdozerId, PilotId } from "gbraver-burst-core";
 import { z } from "zod";
 
-import {
-  RematchRoomID,
-  RematchRoomIDSchema,
-} from "../core/matching/rematch/rematch-room";
+import { RematchRoomID, RematchRoomIDSchema } from "../core/matching/rematch/rematch-room";
 
 /** 再戦ルームにエントリ */
 export type EnterRematch = {

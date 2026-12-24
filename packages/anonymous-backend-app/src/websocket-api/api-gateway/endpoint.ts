@@ -5,10 +5,6 @@
  * @param stage API Gatewayのステージ
  * @returns 生成結果
  */
-export function createAPIGatewayEndpoint(
-  apiID: string,
-  region: string,
-  stage: string,
-): string {
+export function createAPIGatewayEndpoint(apiID: string, region: string, stage: string): string {
   return `https://${apiID}.execute-api.${region}.amazonaws.com/${stage}`;
 }

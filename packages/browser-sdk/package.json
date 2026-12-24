@@ -1,61 +1,55 @@
 {
   "name": "@gbraver-burst-network/browser-sdk",
-  "description": "gbraver burst browser sdk",
   "version": "3.1.1",
-  "author": "Y.Takeuchi",
+  "gitHead": "7a9919704584fa49b2b163dbc9ba6df3e096af58",
+  "description": "gbraver burst browser sdk",
+  "keywords": [
+    "browser",
+    "gbraver-burst",
+    "sdk"
+  ],
+  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/browser-sdk#readme",
   "bugs": {
     "url": "https://github.com/kaidouji85/gbraver-burst-network/issues",
     "email": "kaidouji85@gmail.com"
+  },
+  "license": "MIT",
+  "author": "Y.Takeuchi",
+  "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/browser-sdk",
+  "files": [
+    "lib"
+  ],
+  "main": "lib/src/index.js",
+  "scripts": {
+    "build": "run-s clean transpile",
+    "clean": "rimraf lib",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
+    "coverage": "vitest run --coverage",
+    "dependency-check": "run-s dependency-check:*",
+    "dependency-check:src": "depcruise src",
+    "dependency-check:test": "depcruise test",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
+    "test": "vitest run",
+    "transpile": "tsc -d --outDir lib",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "aws-amplify": "^6.22.3",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/eslint-plugin": "^1.6.28",
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
     "gbraver-burst-core": "*",
     "npm-run-all": "^4.1.5",
-    "prettier": "3.10.3",
     "rimraf": "^6.1.5",
-    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
-  "files": [
-    "lib"
-  ],
-  "gitHead": "7a9919704584fa49b2b163dbc9ba6df3e096af58",
-  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/browser-sdk#readme",
-  "keywords": [
-    "browser",
-    "gbraver-burst",
-    "sdk"
-  ],
-  "license": "MIT",
-  "main": "lib/src/index.js",
   "peerDependencies": {
     "gbraver-burst-core": "^1.46.0",
     "zod": "^4.6.7"
-  },
-  "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/browser-sdk",
-  "scripts": {
-    "build": "run-s clean transpile",
-    "clean": "rimraf lib",
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
-    "coverage": "vitest run --coverage",
-    "dependency-check": "run-s dependency-check:*",
-    "dependency-check:src": "depcruise src",
-    "dependency-check:test": "depcruise test",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
-    "test": "vitest run",
-    "transpile": "tsc -d --outDir lib",
-    "type-check": "tsc --noEmit"
   }
 }

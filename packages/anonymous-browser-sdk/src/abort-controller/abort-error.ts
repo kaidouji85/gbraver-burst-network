@@ -4,8 +4,7 @@
  * @param message エラーメッセージ
  * @returns AbortError
  */
-export const createAbortError = (message: string) =>
-  new DOMException(message, "AbortError");
+export const createAbortError = (message: string) => new DOMException(message, "AbortError");
 
 /**
  * 渡されたエラーがAbortErrorかどうかを判定する

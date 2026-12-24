@@ -1,9 +1,4 @@
-import {
-  GameState,
-  GameStateSchema,
-  Player,
-  PlayerSchema,
-} from "gbraver-burst-core";
+import { GameState, GameStateSchema, Player, PlayerSchema } from "gbraver-burst-core";
 import { z } from "zod";
 
 /** Ping */
@@ -84,17 +79,13 @@ export const BattleEndSchema = z.object({
 });
 
 /** ホストから送信されるメッセージ */
-export type HostMessage =
-  Ping | RequestSelectedPlayer | BattleStart | BattleProgressed | BattleEnd;
+export type HostMessage = Ping | RequestSelectedPlayer | BattleStart | BattleProgressed | BattleEnd;
 
 /**
  * ホストメッセージをゲストに送信する
  * @param dataChannel データチャンネル
  * @param message メッセージ内容
  */
-export const sendHostMessage = (
-  dataChannel: RTCDataChannel,
-  message: HostMessage,
-): void => {
+export const sendHostMessage = (dataChannel: RTCDataChannel, message: HostMessage): void => {
   dataChannel.send(JSON.stringify(message));
 };

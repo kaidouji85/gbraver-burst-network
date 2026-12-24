@@ -50,11 +50,7 @@ provider:
             - "dynamodb:BatchWrite*"
           Resource:
             - Fn::GetAtt: [ConnectionsTable, Arn]
-            - Fn::Join:
-                [
-                  "/",
-                  ["Fn::GetAtt": [ConnectionsTable, Arn], "index", "userID"],
-                ]
+            - Fn::Join: ["/", ["Fn::GetAtt": [ConnectionsTable, Arn], "index", "userID"]]
             - Fn::GetAtt: [CasualMatchEntriesTable, Arn]
             - Fn::GetAtt: [BattleCommandsTable, Arn]
             - Fn::GetAtt: [BattlesTable, Arn]

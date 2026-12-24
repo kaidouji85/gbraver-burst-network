@@ -25,10 +25,7 @@ export interface PrivateMatchCreate {
    * @param pilotId 選択したパイロットのID
    * @returns 生成したプライベートマッチルームのID
    */
-  createPrivateMatchRoom(
-    armdozerId: ArmdozerId,
-    pilotId: PilotId,
-  ): Promise<PrivateMatchRoom>;
+  createPrivateMatchRoom(armdozerId: ArmdozerId, pilotId: PilotId): Promise<PrivateMatchRoom>;
 }
 
 /** プライベートマッチルーム入室 */

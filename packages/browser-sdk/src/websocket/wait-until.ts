@@ -9,11 +9,7 @@ import type { Reject, Resolve } from "../promise/promise";
  * @param resolve resolve関数
  * @param reject reject関数
  */
-export type MessageHandler<X> = (
-  e: MessageEvent,
-  resolve: Resolve<X>,
-  reject: Reject,
-) => unknown;
+export type MessageHandler<X> = (e: MessageEvent, resolve: Resolve<X>, reject: Reject) => unknown;
 
 /**
  * Websocketで特定メッセージを受信するまで待機する

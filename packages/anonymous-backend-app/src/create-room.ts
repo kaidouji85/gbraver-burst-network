@@ -1,7 +1,4 @@
-import {
-  APIGatewayProxyResultV2,
-  APIGatewayProxyWebsocketEventV2,
-} from "aws-lambda";
+import { APIGatewayProxyResultV2, APIGatewayProxyWebsocketEventV2 } from "aws-lambda";
 
 import { createRoomID } from "./core/create-room-id";
 import { DynamoConnections } from "./dynamo-db/dynamo-connections";
@@ -25,11 +22,7 @@ const WEBSOCKET_API_ID = process.env.WEBSOCKET_API_ID ?? "";
 const MAX_ROOM_CREATION_RETRY = 5;
 
 /** API エンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** WebSocket用メッセージ通知オブジェクト */
@@ -38,10 +31,7 @@ const notifier = new Notifier(apiGateway);
 /** DynamoDB ドキュメントクライアント */
 const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDB connections DAO */
-const dynamoConnections = new DynamoConnections(
-  dynamoDB,
-  DYNAMODB_CONNECTIONS_TABLE,
-);
+const dynamoConnections = new DynamoConnections(dynamoDB, DYNAMODB_CONNECTIONS_TABLE);
 /** DynamoDB rooms DAO */
 const dynamoRooms = new DynamoRooms(dynamoDB, DYNAMODB_ROOMS_TABLE);
 

@@ -19,9 +19,7 @@ export const CreatedPrivateMatchRoomSchema = z.object({
  * @param data パース元
  * @returns パース結果
  */
-export function parseCreatedPrivateMatchRoom(
-  data: unknown,
-): CreatedPrivateMatchRoom | null {
+export function parseCreatedPrivateMatchRoom(data: unknown): CreatedPrivateMatchRoom | null {
   const result = CreatedPrivateMatchRoomSchema.safeParse(data);
   return result.success ? result.data : null;
 }

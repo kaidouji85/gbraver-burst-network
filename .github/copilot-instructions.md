@@ -14,7 +14,7 @@
 
 - 各パッケージ内のソースコードはsrcディレクトリに配置してください
   - 例: `packages/backend-app/src/`、`packages/browser-sdk/src/`
-- ソースコードのlintはeslintを使用し、prettierでフォーマットしてください
+- ソースコードのlintにはOxlintを使用し、Oxfmtでフォーマットしてください
 
 ### テストコード規約
 

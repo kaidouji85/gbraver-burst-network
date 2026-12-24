@@ -12,15 +12,13 @@ const enterPrivateMatchRoom: EnterPrivateMatchRoom = {
 };
 
 test("EnterPrivateMatchRoomはパースできる", () => {
-  expect(parseEnterPrivateMatchRoom(enterPrivateMatchRoom)).toEqual(
-    enterPrivateMatchRoom,
-  );
+  expect(parseEnterPrivateMatchRoom(enterPrivateMatchRoom)).toEqual(enterPrivateMatchRoom);
 });
 
 test("余計なプロパティは削除してからパースする", () => {
-  expect(
-    parseEnterPrivateMatchRoom({ ...enterPrivateMatchRoom, hp: 1000 }),
-  ).toEqual(enterPrivateMatchRoom);
+  expect(parseEnterPrivateMatchRoom({ ...enterPrivateMatchRoom, hp: 1000 })).toEqual(
+    enterPrivateMatchRoom,
+  );
 });
 
 test("データ型が異なるとパースできない", () => {

@@ -33,28 +33,16 @@ const WEBSOCKET_API_ID = process.env.WEBSOCKET_API_ID ?? "";
 /** DynamoDBDocument */
 const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDB DAO private-match-rooms */
-const dynamoPrivateMatchRooms = createDynamoPrivateMatchRooms(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoPrivateMatchRooms = createDynamoPrivateMatchRooms(dynamoDB, SERVICE, STAGE);
 /** DynamoDB DAO private-match-entries */
-const dynamoPrivateMatchEntries = createDynamoPrivateMatchEntries(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoPrivateMatchEntries = createDynamoPrivateMatchEntries(dynamoDB, SERVICE, STAGE);
 /** DynamoDB DAO battles */
 const dynamoBattles = createDynamoBattles(dynamoDB, SERVICE, STAGE);
 /** DynamoDB DAO connections */
 const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
 
 /** API Gateway エンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway管理オブジェクト */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** 通知オブジェクト */
@@ -71,41 +59,27 @@ export async function privateMatchMakePolling(
   const body = parseJSON(event.body);
   const data = parsePrivateMatchMakePolling(body);
   if (!data) {
-    await notifier.notifyToClient(
-      event.requestContext.connectionId,
-      INVALID_REQUEST_BODY_ERROR,
-    );
+    await notifier.notifyToClient(event.requestContext.connectionId, INVALID_REQUEST_BODY_ERROR);
     return invalidRequestBody;
   }
 
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   const [room, entries] = await Promise.all([
     dynamoPrivateMatchRooms.get(data.roomID),
     dynamoPrivateMatchEntries.getEntries(data.roomID),
   ]);
   if (!room || !isValidPrivateMatch({ owner: user, room, entries })) {
-    await notifier.notifyToClient(
-      event.requestContext.connectionId,
-      CLOUD_NOT_PRIVATE_MATCH_MAKE,
-    );
+    await notifier.notifyToClient(event.requestContext.connectionId, CLOUD_NOT_PRIVATE_MATCH_MAKE);
     return endPrivateMatchMakePolling;
   }
 
   const matching = privateMatchMake(room, entries);
   if (!matching) {
-    await notifier.notifyToClient(
-      event.requestContext.connectionId,
-      CLOUD_NOT_PRIVATE_MATCH_MAKE,
-    );
+    await notifier.notifyToClient(event.requestContext.connectionId, CLOUD_NOT_PRIVATE_MATCH_MAKE);
     return endPrivateMatchMakePolling;
   }
 
-  const { battle, battleConnections, notChosenConnections } = startPrivateMatch(
-    entries,
-    matching,
-  );
+  const { battle, battleConnections, notChosenConnections } = startPrivateMatch(entries, matching);
   await Promise.all([
     dynamoBattles.put(battle),
     ...battleConnections.map((v) => dynamoConnections.put(v)),
@@ -116,9 +90,7 @@ export async function privateMatchMakePolling(
     ...notChosenConnections.map(({ connectionId }) =>
       notifier.notifyToClient(connectionId, REJECT_PRIVATE_MATCH_ENTRY),
     ),
-    ...entries.map(({ roomID, userID }) =>
-      dynamoPrivateMatchEntries.delete(roomID, userID),
-    ),
+    ...entries.map(({ roomID, userID }) => dynamoPrivateMatchEntries.delete(roomID, userID)),
     dynamoPrivateMatchRooms.delete(data.roomID),
   ]);
   return endPrivateMatchMakePolling;

@@ -57,9 +57,7 @@ export class DynamoCasualMatchEntries {
       ConsistentRead: true,
       Limit: limit,
     });
-    return resp.Items
-      ? z.array(DynamoCasualMatchEntrySchema).parse(resp.Items)
-      : [];
+    return resp.Items ? z.array(DynamoCasualMatchEntrySchema).parse(resp.Items) : [];
   }
 
   /**

@@ -67,9 +67,7 @@ class AuthTokenManagerImpl implements AuthTokenManager {
     }
 
     this.#authTokenPromise = this.#authTokenPromise.then((token) => {
-      return canReuseToken(token)
-        ? token
-        : this.#issueAuthTokenWithReset({ signal });
+      return canReuseToken(token) ? token : this.#issueAuthTokenWithReset({ signal });
     });
     return this.#authTokenPromise;
   }
@@ -81,9 +79,7 @@ class AuthTokenManagerImpl implements AuthTokenManager {
    * @param options.signal アボートシグナル
    * @return 発行した認証トークン
    */
-  #issueAuthTokenWithReset(
-    options?: Partial<SignalContainer>,
-  ): Promise<AuthToken> {
+  #issueAuthTokenWithReset(options?: Partial<SignalContainer>): Promise<AuthToken> {
     const signal = options?.signal;
     return issueAuthToken({
       apiURL: this.#anonymousBackendApiURL,
@@ -100,8 +96,6 @@ class AuthTokenManagerImpl implements AuthTokenManager {
  * @param anonymousBackendApiURL 匿名バックエンドREST APIのURL
  * @returns 生成した認証トークンマネージャー
  */
-export const createAuthTokenManager = (
-  anonymousBackendApiURL: string,
-): AuthTokenManager => {
+export const createAuthTokenManager = (anonymousBackendApiURL: string): AuthTokenManager => {
   return new AuthTokenManagerImpl(anonymousBackendApiURL);
 };

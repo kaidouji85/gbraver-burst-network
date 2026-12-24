@@ -1,8 +1,23 @@
 {
   "name": "@gbraver-burst-network/anonymous-backend-app",
-  "description": "gbraver burst anonymous backend",
   "version": "3.1.1",
+  "private": true,
+  "description": "gbraver burst anonymous backend",
+  "license": "MIT",
   "author": "Y.Takeuchi",
+  "scripts": {
+    "build": "run-s clean transpile",
+    "clean": "rimraf .serverless",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
+    "coverage": "vitest run --coverage",
+    "dependency-check": "depcruise src",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
+    "test": "vitest run",
+    "transpile": "sls package",
+    "type-check": "tsc --noEmit"
+  },
   "dependencies": {
     "@aws-lambda-powertools/parameters": "^2.37.0",
     "@aws-sdk/client-apigatewaymanagementapi": "^3.1194.0",
@@ -12,33 +27,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/aws-lambda": "^8.10.165",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/eslint-plugin": "^1.6.28",
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
     "npm-run-all": "^4.1.5",
-    "prettier": "3.10.3",
     "rimraf": "^6.1.5",
     "serverless": "^4.50.0",
-    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
-  },
-  "license": "MIT",
-  "private": true,
-  "scripts": {
-    "build": "run-s clean transpile",
-    "clean": "rimraf .serverless",
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
-    "coverage": "vitest run --coverage",
-    "dependency-check": "depcruise src",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
-    "test": "vitest run",
-    "transpile": "sls package",
-    "type-check": "tsc --noEmit"
   }
 }

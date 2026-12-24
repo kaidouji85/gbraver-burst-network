@@ -1,7 +1,4 @@
-import {
-  APIGatewayProxyResultV2,
-  APIGatewayProxyWebsocketEventV2,
-} from "aws-lambda";
+import { APIGatewayProxyResultV2, APIGatewayProxyWebsocketEventV2 } from "aws-lambda";
 
 import { DynamoConnections } from "./dynamo-db/dynamo-connections";
 import { createDynamoDBDocument } from "./dynamo-db/dynamo-db-document";
@@ -14,10 +11,7 @@ const DYNAMODB_CONNECTIONS_TABLE = process.env.DYNAMODB_CONNECTIONS_TABLE ?? "";
 /** DynamoDB ドキュメントクライアント */
 const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDB DAO connections */
-const dynamoConnections = new DynamoConnections(
-  dynamoDB,
-  DYNAMODB_CONNECTIONS_TABLE,
-);
+const dynamoConnections = new DynamoConnections(dynamoDB, DYNAMODB_CONNECTIONS_TABLE);
 
 /**
  * Websocket API $connect エントリポイント

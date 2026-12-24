@@ -17,8 +17,7 @@ export const createRTCPeerConnection = async (
     authToken: string;
   },
 ): Promise<RTCPeerConnection> => {
-  const { anonymousBackendApiURL, coturnDomainName, authToken, signal } =
-    options;
+  const { anonymousBackendApiURL, coturnDomainName, authToken, signal } = options;
   const { username, password: credential } = await issueCoturnCredential({
     apiURL: anonymousBackendApiURL,
     authToken,

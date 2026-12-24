@@ -27,10 +27,7 @@ export class PrivateMatchRoomOwner implements UseCase {
 
   /** @override */
   async execute(): Promise<void> {
-    const room = await this.#sdk.createPrivateMatchRoom(
-      PLAYER_01_ARMDOZER,
-      PLAYER_01_PILOT,
-    );
+    const room = await this.#sdk.createPrivateMatchRoom(PLAYER_01_ARMDOZER, PLAYER_01_PILOT);
     console.log(room.roomID);
     const battle = await room.waitUntilMatching();
     battle.suddenlyBattleEndNotifier().subscribe(() => {

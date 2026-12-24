@@ -50,11 +50,7 @@ export class WebSocketConnectionManager {
 
     this.#connection = (async () => {
       const authToken = await this.#authToken.getOrIssueAuthToken({ signal });
-      const websocket = await connectWSSignal(
-        this.wsSignalUrl,
-        authToken.token,
-        { signal },
-      );
+      const websocket = await connectWSSignal(this.wsSignalUrl, authToken.token, { signal });
       const websocketSubscriptions = [
         fromEvent(websocket, "error").subscribe(this.#websocketError),
         fromEvent(websocket, "close").subscribe(this.#websocketError),

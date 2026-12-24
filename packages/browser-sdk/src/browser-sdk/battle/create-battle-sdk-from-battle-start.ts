@@ -1,10 +1,4 @@
-import {
-  ArmdozerId,
-  Command,
-  GameState,
-  PilotId,
-  Player,
-} from "gbraver-burst-core";
+import { ArmdozerId, Command, GameState, PilotId, Player } from "gbraver-burst-core";
 import { filter, fromEvent, map, Observable } from "rxjs";
 
 import { AbortManager } from "../../abort-controller/abort-manager";
@@ -14,10 +8,7 @@ import { RematchCancelledSchema } from "../../response/rematch-cancelled";
 import { parseSuddenlyBattleEnd } from "../../response/suddenly-battle-end";
 import { rematchMakingGuest } from "../../websocket/rematch-making-guest";
 import { rematchMakingHost } from "../../websocket/rematch-making-host";
-import {
-  sendCommand,
-  sendCommandWithPolling,
-} from "../../websocket/send-command";
+import { sendCommand, sendCommandWithPolling } from "../../websocket/send-command";
 import { BattleSDK, RematchRoom } from "./battle";
 
 /** バトルSDKの実装 */
@@ -86,20 +77,10 @@ class BattleSDKImpl implements BattleSDK {
   async progress(command: Command): Promise<GameState[]> {
     const { signal } = this.#websocketAbortManager.getAbortController();
     const result = this.#isPoller
-      ? await sendCommandWithPolling(
-          this.#websocket,
-          this.#battleID,
-          this.#flowID,
-          command,
-          { signal },
-        )
-      : await sendCommand(
-          this.#websocket,
-          this.#battleID,
-          this.#flowID,
-          command,
-          { signal },
-        );
+      ? await sendCommandWithPolling(this.#websocket, this.#battleID, this.#flowID, command, {
+          signal,
+        })
+      : await sendCommand(this.#websocket, this.#battleID, this.#flowID, command, { signal });
     if (result.action === "battle-progressed") {
       this.#flowID = result.flowID;
     } else if (result.action === "battle-end") {
@@ -132,9 +113,7 @@ class BattleSDKImpl implements BattleSDK {
  * @param websocket websocketコネクション
  * @returns 生成結果
  */
-const createRematchCancelledNotifier = (
-  websocket: WebSocket,
-): Observable<unknown> => {
+const createRematchCancelledNotifier = (websocket: WebSocket): Observable<unknown> => {
   return fromEvent(websocket, "message").pipe(
     map((e) => e as MessageEvent),
     map((e) => parseJSON(e.data)),
@@ -175,10 +154,7 @@ class RematchRoomGuest implements RematchRoom {
   }
 
   /** @override */
-  async requestRematch(options: {
-    armdozerId: ArmdozerId;
-    pilotId: PilotId;
-  }): Promise<BattleSDK> {
+  async requestRematch(options: { armdozerId: ArmdozerId; pilotId: PilotId }): Promise<BattleSDK> {
     const { signal } = this.#websocketAbortManager.getAbortController();
     const battleStart = await rematchMakingGuest({
       websocket: this.#websocket,
@@ -230,10 +206,7 @@ class RematchRoomHost implements RematchRoom {
   }
 
   /** @override */
-  async requestRematch(options: {
-    armdozerId: ArmdozerId;
-    pilotId: PilotId;
-  }): Promise<BattleSDK> {
+  async requestRematch(options: { armdozerId: ArmdozerId; pilotId: PilotId }): Promise<BattleSDK> {
     const { signal } = this.#websocketAbortManager.getAbortController();
     const battleStart = await rematchMakingHost({
       websocket: this.#websocket,

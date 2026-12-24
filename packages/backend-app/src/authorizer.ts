@@ -19,9 +19,7 @@ const COGNITO_CLIENT_ID = process.env.COGNITO_CLIENT_ID ?? "";
  * @param event イベント
  * @returns 認可結果
  */
-export async function authorizer(
-  event: AuthorizerEvent,
-): Promise<AuthorizerResponse> {
+export async function authorizer(event: AuthorizerEvent): Promise<AuthorizerResponse> {
   const resource = event.methodArn;
   let token: CognitoAccessTokenPayload;
   try {

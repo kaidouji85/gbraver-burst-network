@@ -11,9 +11,7 @@ export function shouldBattleProgress(battle: Battle): boolean {
     return false;
   }
 
-  const receivedCommandFlowIds = Array.from(battle.commands.values()).map(
-    (c) => c.flowId,
-  );
+  const receivedCommandFlowIds = Array.from(battle.commands.values()).map((c) => c.flowId);
   // すべてのプレイヤー(2人)からコマンドが届き、全て同じflowIdであることを確認
   return (
     receivedCommandFlowIds.length === 2 &&

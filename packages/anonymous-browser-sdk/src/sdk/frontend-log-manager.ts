@@ -17,10 +17,7 @@ export class FrontendLogManager {
    * @param options.anonymousBackendApiURL 匿名バックエンドREST APIのURL
    * @param options.authTokenManager 認証トークンマネージャー
    */
-  constructor(options: {
-    anonymousBackendApiURL: string;
-    authToken: AuthTokenManager;
-  }) {
+  constructor(options: { anonymousBackendApiURL: string; authToken: AuthTokenManager }) {
     this.#authToken = options.authToken;
     this.#anonymousBackendApiURL = options.anonymousBackendApiURL;
   }
@@ -34,10 +31,7 @@ export class FrontendLogManager {
    * @param options.signal アボートシグナル
    * @returns ログ送信結果、成功ならtrue
    */
-  async log(
-    body: FrontendLog,
-    options?: Partial<SignalContainer>,
-  ): Promise<boolean> {
+  async log(body: FrontendLog, options?: Partial<SignalContainer>): Promise<boolean> {
     try {
       const signal = options?.signal;
       const authToken = await this.#authToken.getOrIssueAuthToken({ signal });

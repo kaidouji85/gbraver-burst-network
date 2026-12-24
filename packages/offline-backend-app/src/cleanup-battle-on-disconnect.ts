@@ -27,16 +27,12 @@ export const cleanupBattleOnDisconnect = (options: {
     .toArray()
     .find(
       (s) =>
-        s.type === "InBattle" &&
-        s.battleId === state.battleId &&
-        s.socketId !== state.socketId,
+        s.type === "InBattle" && s.battleId === state.battleId && s.socketId !== state.socketId,
     );
   if (!otherState) {
     return;
   }
 
-  io.sockets.sockets
-    .get(otherState.socketId)
-    ?.emit("error", { message: "battle ended" });
+  io.sockets.sockets.get(otherState.socketId)?.emit("error", { message: "battle ended" });
   connectionStates.set({ type: "NoState", socketId: otherState.socketId });
 };

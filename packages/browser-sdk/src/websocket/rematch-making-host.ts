@@ -58,8 +58,7 @@ export const rematchMakingHost = async (
     async (e: MessageEvent, resolve: Resolve<BattleStart>, reject: Reject) => {
       try {
         const data = parseJSON(e.data);
-        const cloudNotRematchMaking =
-          CloudNotRematchMakingSchema.safeParse(data).success;
+        const cloudNotRematchMaking = CloudNotRematchMakingSchema.safeParse(data).success;
         const isOverPollingCount = maxPollingCount <= pollingCount;
         if (cloudNotRematchMaking && isOverPollingCount) {
           reject(new Error("max polling count over"));

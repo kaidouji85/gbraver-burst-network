@@ -1,52 +1,47 @@
 {
   "name": "@gbraver-burst-network/anonymous-stub",
-  "description": "gbraver burst anonymous stub.",
   "version": "3.1.1",
-  "author": "Y.Takeuchi",
-  "bugs": {
-    "url": "https://github.com/kaidouji85/gbraver-burst-network/issues",
-    "email": "kaidouji85@gmail.com"
-  },
-  "dependencies": {
-    "@gbraver-burst-network/anonymous-browser-sdk": "3.1.1",
-    "gbraver-burst-core": "^1.48.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "http-server": "^14.1.1",
-    "npm-run-all": "^4.1.5",
-    "prettier": "3.10.3",
-    "rimraf": "^6.1.5",
-    "typescript-eslint": "^8.76.0",
-    "vite": "^7.2.4"
-  },
-  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-stub",
+  "private": true,
+  "description": "gbraver burst anonymous stub.",
   "keywords": [
     "browser",
     "gbraver-burst",
     "sdk",
     "webrtc"
   ],
+  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-stub",
+  "bugs": {
+    "url": "https://github.com/kaidouji85/gbraver-burst-network/issues",
+    "email": "kaidouji85@gmail.com"
+  },
   "license": "MIT",
-  "main": "index.js",
-  "private": true,
+  "author": "Y.Takeuchi",
   "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-stub",
+  "main": "index.js",
   "scripts": {
     "build": "run-s clean transpile",
     "clean": "rimraf build",
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
     "dependency-check": "depcruise src",
     "dev-server": "vite",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
     "serve": "http-server build -p 8080 -c-1",
     "start": "run-s clean dev-server",
     "start:production": "run-s build serve",
     "transpile": "vite build",
     "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gbraver-burst-network/anonymous-browser-sdk": "3.1.1",
+    "gbraver-burst-core": "^1.48.0"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.9.1",
+    "http-server": "^14.1.1",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^6.1.5",
+    "vite": "^7.2.4"
   }
 }

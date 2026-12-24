@@ -41,10 +41,7 @@ export interface OfflineBrowserSDK {
    * @param options.pilotId パイロットID
    * @returns マッチングしたら発火するPromise
    */
-  enterRoom(options: {
-    armdozerId: ArmdozerId;
-    pilotId: PilotId;
-  }): Promise<OfflineBattleSDK>;
+  enterRoom(options: { armdozerId: ArmdozerId; pilotId: PilotId }): Promise<OfflineBattleSDK>;
 
   /**
    * サーバーとの接続を閉じる

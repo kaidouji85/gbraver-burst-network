@@ -1,20 +1,16 @@
 {
   "name": "root",
-  "description": "gbraver burst network module.",
-  "devDependencies": {
-    "@changesets/cli": "^3.2.0",
-    "prettier": "3.10.3",
-    "turbo": "^2.11.17",
-    "typescript": "^6.0.3"
-  },
-  "license": "MIT",
-  "packageManager": "npm@12.2.3",
   "private": true,
+  "description": "gbraver burst network module.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "build": "turbo run build",
     "clean": "turbo run clean",
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
     "coverage": "turbo run coverage",
     "dependency-check": "turbo run dependency-check",
     "lint": "turbo run lint",
@@ -22,7 +18,12 @@
     "test": "turbo run test",
     "type-check": "turbo run type-check"
   },
-  "workspaces": [
-    "packages/*"
-  ]
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "turbo": "^2.11.17",
+    "typescript": "^6.0.3"
+  },
+  "packageManager": "npm@12.2.3"
 }

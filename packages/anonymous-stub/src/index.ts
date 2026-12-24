@@ -13,8 +13,7 @@ import { UseCase } from "./use-case/use-case";
 /** WebSocketシグナルサーバーのURL */
 const WS_SIGNAL_SERVER_URL = import.meta.env.VITE_WS_SIGNAL_SERVER_URL || "";
 /** 匿名バックエンドREST APIのURL */
-const ANONYMOUS_BACKEND_API_URL =
-  import.meta.env.VITE_ANONYMOUS_BACKEND_API_URL || "";
+const ANONYMOUS_BACKEND_API_URL = import.meta.env.VITE_ANONYMOUS_BACKEND_API_URL || "";
 /** coturnサーバーのドメイン名 */
 const COTURN_DOMAIN_NAME = import.meta.env.VITE_COTURN_DOMAIN_NAME || "";
 
@@ -34,9 +33,7 @@ const getUseCaseSelector = (): HTMLSelectElement => {
  * @returns 取得結果、ボタンが見つからない場合は新規作成したボタン
  */
 const getUseCaseExecuteButton = (): HTMLButtonElement => {
-  const foundUseCaseExecuteButton = document.getElementById(
-    "use-case-execute-button",
-  );
+  const foundUseCaseExecuteButton = document.getElementById("use-case-execute-button");
   return foundUseCaseExecuteButton instanceof HTMLButtonElement
     ? foundUseCaseExecuteButton
     : document.createElement("button");
