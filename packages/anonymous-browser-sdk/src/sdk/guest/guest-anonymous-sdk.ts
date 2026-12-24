@@ -87,11 +87,7 @@ class GuestAnonymousSDKImpl implements GuestAnonymousSDK {
   }
 
   /** @override */
-  async joinRoom(options: {
-    roomID: string;
-    armdozerId: ArmdozerId;
-    pilotId: PilotId;
-  }) {
+  async joinRoom(options: { roomID: string; armdozerId: ArmdozerId; pilotId: PilotId }) {
     try {
       const { signal } = this.#abortManager.getAbortController();
       if (signal.aborted) {
@@ -124,12 +120,11 @@ class GuestAnonymousSDKImpl implements GuestAnonymousSDK {
       const guestPingPongCheckPromise = dataChannelPromise.then((dataChannel) =>
         guestPingPongCheck({ dataChannel, signal }),
       );
-      const requestSelectedPlayerPromise = dataChannelPromise.then(
-        (dataChannel) =>
-          receiveRequestSelectedPlayer({
-            dataChannel,
-            signal,
-          }),
+      const requestSelectedPlayerPromise = dataChannelPromise.then((dataChannel) =>
+        receiveRequestSelectedPlayer({
+          dataChannel,
+          signal,
+        }),
       );
 
       const isSignalingSuccess = await signalingPromise;
@@ -174,17 +169,13 @@ class GuestAnonymousSDKImpl implements GuestAnonymousSDK {
   /** @override */
   disconnectWebSocket(): void {
     this.#websocketConnection.gracefulDisconnect();
-    this.#abortManager
-      .getAbortController()
-      .abort(createAbortError("WebSocket disconnected"));
+    this.#abortManager.getAbortController().abort(createAbortError("WebSocket disconnected"));
   }
 
   /** @override */
   disconnectWebRTC() {
     this.#webRTCConnection.disconnect();
-    this.#abortManager
-      .getAbortController()
-      .abort(createAbortError("WebRTC disconnected"));
+    this.#abortManager.getAbortController().abort(createAbortError("WebRTC disconnected"));
   }
 }
 

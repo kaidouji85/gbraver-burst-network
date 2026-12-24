@@ -64,10 +64,7 @@ function createAuthorizeResponse(
  * @param resource リソース
  * @returns レスポンス
  */
-export function successAuthorize(
-  principalId: string,
-  resource: string,
-): AuthorizerResponse {
+export function successAuthorize(principalId: string, resource: string): AuthorizerResponse {
   return createAuthorizeResponse(principalId, resource, "Allow");
 }
 
@@ -78,9 +75,6 @@ export function successAuthorize(
  * @param resource リソース
  * @returns レスポンス
  */
-export function failedAuthorize(
-  principalId: string,
-  resource: string,
-): AuthorizerResponse {
+export function failedAuthorize(principalId: string, resource: string): AuthorizerResponse {
   return createAuthorizeResponse(principalId, resource, "Deny");
 }

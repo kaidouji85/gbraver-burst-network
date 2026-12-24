@@ -35,10 +35,6 @@ export class PrivateMatchRoomImpl implements PrivateMatchRoom {
     const resp = await privateMatchMakePolling(this.#websocket, this.roomID, {
       signal,
     });
-    return createBattleSDKFromBattleStart(
-      resp,
-      this.#websocket,
-      this.#websocketAbortManager,
-    );
+    return createBattleSDKFromBattleStart(resp, this.#websocket, this.#websocketAbortManager);
   }
 }

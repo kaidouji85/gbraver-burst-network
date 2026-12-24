@@ -19,8 +19,5 @@ export const isValidRematchMatch = (options: {
   entries: RematchEntry[];
 }): boolean => {
   const { executor, room, entries } = options;
-  return (
-    executor.userID === room.hostUserID &&
-    entries.every((v) => v.roomID === room.roomID)
-  );
+  return executor.userID === room.hostUserID && entries.every((v) => v.roomID === room.roomID);
 };

@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  RematchRoomID,
-  RematchRoomIDSchema,
-} from "../core/matching/rematch/rematch-room";
+import { RematchRoomID, RematchRoomIDSchema } from "../core/matching/rematch/rematch-room";
 
 /** 再戦 マッチメークポーリング */
 export type RematchMakePolling = {

@@ -34,18 +34,10 @@ const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDB 接続情報 */
 const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
 /** DynamoDB プライベートマッチルーム情報 */
-const dynamoPrivateMatchRooms = createDynamoPrivateMatchRooms(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoPrivateMatchRooms = createDynamoPrivateMatchRooms(dynamoDB, SERVICE, STAGE);
 
 /** API Gateway エンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway 管理オブジェクト */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** WebSocket用メッセージ通知オブジェクト */
@@ -113,9 +105,7 @@ export async function createPrivateMatchRoom(
     };
   }
 
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   const room = await createRoomWithRetry({ connectionId, data, user });
   if (!room) {
     await notifier.notifyToClient(connectionId, {

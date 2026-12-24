@@ -42,10 +42,7 @@ export class AbortManager {
    * @private
    */
   #onAbort() {
-    this.#abortController.signal.removeEventListener(
-      "abort",
-      this.#onAbortBound,
-    );
+    this.#abortController.signal.removeEventListener("abort", this.#onAbortBound);
 
     this.#abortController = new AbortController();
     this.#abortController.signal.addEventListener("abort", this.#onAbortBound);

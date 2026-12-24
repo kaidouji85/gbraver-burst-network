@@ -40,12 +40,7 @@ export class PrivateMatchRoomPlayerRematch implements UseCase {
     battle.suddenlyBattleEndNotifier().subscribe(() => {
       console.log("suddenly battle end");
     });
-    console.log(
-      "first battle",
-      battle.player,
-      battle.enemy,
-      battle.initialState,
-    );
+    console.log("first battle", battle.player, battle.enemy, battle.initialState);
 
     await executePlayer02Battle(battle);
     const rematchRoom = battle.getRematchRoom();

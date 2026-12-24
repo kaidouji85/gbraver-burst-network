@@ -1,57 +1,51 @@
 {
   "name": "@gbraver-burst-network/anonymous-browser-sdk",
-  "description": "gbraver burst anonymous browser sdk",
   "version": "3.1.1",
-  "author": "Y.Takeuchi",
+  "description": "gbraver burst anonymous browser sdk",
+  "keywords": [
+    "gbraver-burst",
+    "web-rtc"
+  ],
+  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-browser-sdk#readme",
   "bugs": {
     "url": "https://github.com/kaidouji85/gbraver-burst-network/issues",
     "email": "kaidouji85@gmail.com"
+  },
+  "license": "MIT",
+  "author": "Y.Takeuchi",
+  "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-browser-sdk",
+  "files": [
+    "lib"
+  ],
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "run-s clean type-check transpile",
+    "clean": "rimraf lib",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
+    "coverage": "vitest run --coverage",
+    "dependency-check": "depcruise src",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
+    "test": "vitest run",
+    "transpile": "tsc -d --rootDir src --outDir lib",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "nanoid": "^6.0.2",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/eslint-plugin": "^1.6.28",
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
     "gbraver-burst-core": "^1.48.0",
     "npm-run-all": "^4.1.5",
-    "prettier": "^3.10.3",
     "rimraf": "^6.1.5",
-    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
-  "files": [
-    "lib"
-  ],
-  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-browser-sdk#readme",
-  "keywords": [
-    "gbraver-burst",
-    "web-rtc"
-  ],
-  "license": "MIT",
-  "main": "lib/index.js",
   "peerDependencies": {
     "gbraver-burst-core": "^1.46.0",
     "zod": "^4.6.7"
-  },
-  "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/anonymous-browser-sdk",
-  "scripts": {
-    "build": "run-s clean type-check transpile",
-    "clean": "rimraf lib",
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
-    "coverage": "vitest run --coverage",
-    "dependency-check": "depcruise src",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
-    "test": "vitest run",
-    "transpile": "tsc -d --rootDir src --outDir lib",
-    "type-check": "tsc --noEmit"
   }
 }

@@ -1,7 +1,4 @@
-import {
-  createBrowserSDK,
-  initializeBrowserSDK,
-} from "@gbraver-burst-network/browser-sdk";
+import { createBrowserSDK, initializeBrowserSDK } from "@gbraver-burst-network/browser-sdk";
 
 import { BattlePlayer01 } from "./use-case/battle-player-01";
 import { BattlePlayer02 } from "./use-case/battle-player-02";
@@ -19,8 +16,7 @@ import { UseCase } from "./use-case/use-case";
 
 const COGNITO_USER_POOL_ID = import.meta.env.VITE_COGNITO_USER_POOL_ID ?? "";
 const COGNITO_CLIENT_ID = import.meta.env.VITE_COGNITO_CLIENT_ID ?? "";
-const COGNITO_HOSTED_UI_DOMAIN =
-  import.meta.env.VITE_COGNITO_HOSTED_UI_DOMAIN ?? "";
+const COGNITO_HOSTED_UI_DOMAIN = import.meta.env.VITE_COGNITO_HOSTED_UI_DOMAIN ?? "";
 const WEBSOCKET_API_URL = import.meta.env.VITE_WEBSOCKET_API_URL ?? "";
 
 window.onload = async () => {
@@ -49,33 +45,22 @@ window.onload = async () => {
     new DisconnectWebsocketCase(browserSDK),
     new DeleteUserCase(browserSDK),
   ];
-  const loginForm =
-    document.getElementById("login-form") ?? document.createElement("form");
-  const loginButton =
-    document.getElementById("login-button") ?? document.createElement("button");
-  const logoutForm =
-    document.getElementById("logout-form") ?? document.createElement("form");
-  const logoutButton =
-    document.getElementById("logout-button") ??
-    document.createElement("button");
-  const useCaseForm =
-    document.getElementById("use-case-form") ?? document.createElement("form");
-  const useCaseSelectorSearchResult =
-    document.getElementById("use-case-selector");
+  const loginForm = document.getElementById("login-form") ?? document.createElement("form");
+  const loginButton = document.getElementById("login-button") ?? document.createElement("button");
+  const logoutForm = document.getElementById("logout-form") ?? document.createElement("form");
+  const logoutButton = document.getElementById("logout-button") ?? document.createElement("button");
+  const useCaseForm = document.getElementById("use-case-form") ?? document.createElement("form");
+  const useCaseSelectorSearchResult = document.getElementById("use-case-selector");
   const useCaseSelector: HTMLSelectElement =
     useCaseSelectorSearchResult instanceof HTMLSelectElement
       ? useCaseSelectorSearchResult
       : document.createElement("select");
-  const privateMatchRoomIDSearchResult = document.getElementById(
-    "private-match-room-id",
-  );
+  const privateMatchRoomIDSearchResult = document.getElementById("private-match-room-id");
   const privateMatchRoomID: HTMLInputElement =
     privateMatchRoomIDSearchResult instanceof HTMLInputElement
       ? privateMatchRoomIDSearchResult
       : document.createElement("input");
-  const useCaseExecuteButtonSearchResult = document.getElementById(
-    "use-case-execute-button",
-  );
+  const useCaseExecuteButtonSearchResult = document.getElementById("use-case-execute-button");
   const useCaseExecuteButton: HTMLButtonElement =
     useCaseExecuteButtonSearchResult instanceof HTMLButtonElement
       ? useCaseExecuteButtonSearchResult

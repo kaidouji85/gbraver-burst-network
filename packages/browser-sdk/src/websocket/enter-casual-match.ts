@@ -1,9 +1,10 @@
 import type { ArmdozerId, PilotId } from "gbraver-burst-core";
 
 import type { SignalContainer } from "../abort-controller/signal-container";
-import { parseJSON } from "../json/parse";
 import type { Resolve } from "../promise/promise";
 import type { BattleStart } from "../response/battle-start";
+
+import { parseJSON } from "../json/parse";
 import { parseBattleStart } from "../response/battle-start";
 import { sendToAPIServer } from "./send-to-api-server";
 import { waitUntil } from "./wait-until";

@@ -28,24 +28,12 @@ const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDBコネクションステート */
 const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
 /** DynamoDBプライベートマッチルーム */
-const dynamoPrivateMatchRooms = createDynamoPrivateMatchRooms(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoPrivateMatchRooms = createDynamoPrivateMatchRooms(dynamoDB, SERVICE, STAGE);
 /** DynamoDBプライベートマッチエントリー */
-const dynamoPrivateMatchEntries = createDynamoPrivateMatchEntries(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoPrivateMatchEntries = createDynamoPrivateMatchEntries(dynamoDB, SERVICE, STAGE);
 
 /** API Gatewayエンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** 通知オブジェクト */
@@ -95,9 +83,7 @@ export async function enterPrivateMatchRoom(
     return invalidRequestBody;
   }
 
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   const { userID } = user;
   const { armdozerId, pilotId } = data;
   const entry: PrivateMatchEntry = {

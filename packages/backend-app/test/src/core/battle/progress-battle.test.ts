@@ -23,9 +23,7 @@ const attacker: BattlePlayer = {
   playerId: "attacker-player-id",
   userID: "attacker-userid",
   connectionId: "attacker--connection",
-  armdozer:
-    Armdozers.find((armdozer) => armdozer.id === ArmdozerIds.SHIN_BRAVER) ??
-    Armdozers[0],
+  armdozer: Armdozers.find((armdozer) => armdozer.id === ArmdozerIds.SHIN_BRAVER) ?? Armdozers[0],
 };
 
 /** 防御側プレイヤー */
@@ -34,9 +32,7 @@ const defender: BattlePlayer = {
   playerId: "defender-player",
   userID: "defender-userid",
   connectionId: "defender-connection",
-  armdozer:
-    Armdozers.find((armdozer) => armdozer.id === ArmdozerIds.NEO_LANDOZER) ??
-    Armdozers[0],
+  armdozer: Armdozers.find((armdozer) => armdozer.id === ArmdozerIds.NEO_LANDOZER) ?? Armdozers[0],
 };
 
 /** バトル情報 */

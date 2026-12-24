@@ -10,29 +10,16 @@ import {
   startGBraverBurst,
 } from "gbraver-burst-core";
 import { nanoid } from "nanoid";
-import {
-  Observable,
-  ReplaySubject,
-  Subject,
-  Subscription,
-  take,
-  takeUntil,
-} from "rxjs";
+import { Observable, ReplaySubject, Subject, Subscription, take, takeUntil } from "rxjs";
 
 import { SignalContainer } from "../../abort-controller/signal-container";
 import { isGameEnd } from "../../core/is-game-end";
-import {
-  EnterRematchRoom,
-  SendCommand,
-} from "../../webrtc/guest/guest-message";
+import { EnterRematchRoom, SendCommand } from "../../webrtc/guest/guest-message";
 import { sendHostMessage } from "../../webrtc/host/host-message";
 import { receiveSendCommand } from "../../webrtc/host/receive-send-command";
 import { receiveEnterRematchRoom } from "../../webrtc/host/recieve-enter-rematch-room";
 import { notifyIceConnectionDisconnected } from "../../webrtc/notify-ice-connection-disconnected";
-import {
-  AnonymousBattleSDK,
-  AnonymousRematchRoom,
-} from "../anonymous-battle-sdk";
+import { AnonymousBattleSDK, AnonymousRematchRoom } from "../anonymous-battle-sdk";
 
 /** ホスト側バトルSDK */
 export class HostBattleSDK implements AnonymousBattleSDK {
@@ -83,16 +70,14 @@ export class HostBattleSDK implements AnonymousBattleSDK {
     const hostPlayerId = nanoid();
     this.player = {
       playerId: hostPlayerId,
-      armdozer:
-        Armdozers.find((a) => a.id === options.hostArmdozerId) ?? Armdozers[0],
+      armdozer: Armdozers.find((a) => a.id === options.hostArmdozerId) ?? Armdozers[0],
       pilot: Pilots.find((p) => p.id === options.hostPilotId) ?? Pilots[0],
     };
 
     const guestPlayerId = nanoid();
     this.enemy = {
       playerId: guestPlayerId,
-      armdozer:
-        Armdozers.find((a) => a.id === options.guestArmdozerId) ?? Armdozers[0],
+      armdozer: Armdozers.find((a) => a.id === options.guestArmdozerId) ?? Armdozers[0],
       pilot: Pilots.find((p) => p.id === options.guestPilotId) ?? Pilots[0],
     };
 
@@ -219,8 +204,9 @@ class HostRematchRoom implements AnonymousRematchRoom {
   /** ゲストが再戦ルームに入室するのを待つPromise */
   readonly #receiveEnterRematchRoomPromise: Promise<EnterRematchRoom>;
   /** iceConnectionがdisconnected状態になったことを通知する */
-  readonly #iceConnectionDisconnectedNotifier: ReplaySubject<unknown> =
-    new ReplaySubject<unknown>(1);
+  readonly #iceConnectionDisconnectedNotifier: ReplaySubject<unknown> = new ReplaySubject<unknown>(
+    1,
+  );
   /** アンサブスクライブ */
   readonly #unsubscribe: Subscription;
 
@@ -242,11 +228,10 @@ class HostRematchRoom implements AnonymousRematchRoom {
     this.#connection = options.connection;
     this.#dataChannel = options.dataChannel;
     this.#signal = options.signal;
-    this.#receiveEnterRematchRoomPromise =
-      options.receiveEnterRematchRoomPromise;
-    this.#unsubscribe = notifyIceConnectionDisconnected(
-      this.#connection,
-    ).subscribe(this.#iceConnectionDisconnectedNotifier);
+    this.#receiveEnterRematchRoomPromise = options.receiveEnterRematchRoomPromise;
+    this.#unsubscribe = notifyIceConnectionDisconnected(this.#connection).subscribe(
+      this.#iceConnectionDisconnectedNotifier,
+    );
   }
 
   /** @override */
@@ -265,8 +250,7 @@ class HostRematchRoom implements AnonymousRematchRoom {
     }
 
     const enterRematchRoom = await this.#receiveEnterRematchRoomPromise;
-    const { armdozerId: guestArmdozerId, pilotId: guestPilotId } =
-      enterRematchRoom;
+    const { armdozerId: guestArmdozerId, pilotId: guestPilotId } = enterRematchRoom;
     const battleSDK = new HostBattleSDK({
       connection: this.#connection,
       dataChannel: this.#dataChannel,

@@ -1,9 +1,6 @@
 import { GuestAnonymousSDK } from "@gbraver-burst-network/anonymous-browser-sdk";
 
-import {
-  GUEST_ARMDOZER,
-  GUEST_PILOT,
-} from "./execute-battle/execute-guest-battle";
+import { GUEST_ARMDOZER, GUEST_PILOT } from "./execute-battle/execute-guest-battle";
 import { executeGuestBattle } from "./execute-battle/execute-guest-battle";
 import { UseCase, UseCaseContext } from "./use-case";
 

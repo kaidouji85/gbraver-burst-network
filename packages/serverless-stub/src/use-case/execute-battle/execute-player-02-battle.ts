@@ -1,4 +1,5 @@
 import type { BattleSDK } from "@gbraver-burst-network/browser-sdk";
+
 import { ArmdozerIds, PilotIds } from "gbraver-burst-core";
 
 /** プレイヤー02が選択するアームドーザ */

@@ -73,28 +73,20 @@ export class BackendEcsStack extends Stack {
         }),
       ],
     });
-    const matchMakeServiceTaskRole = new iam.Role(
-      this,
-      "match-make-service-task-role",
-      {
-        assumedBy: new iam.ServicePrincipal("ecs-tasks.amazonaws.com"),
-        inlinePolicies: { matchMakePolicy },
+    const matchMakeServiceTaskRole = new iam.Role(this, "match-make-service-task-role", {
+      assumedBy: new iam.ServicePrincipal("ecs-tasks.amazonaws.com"),
+      inlinePolicies: { matchMakePolicy },
+    });
+    const matchMakeTaskDefinition = new ecs.TaskDefinition(this, ",match-make-taskdef", {
+      compatibility: ecs.Compatibility.FARGATE,
+      cpu: "256",
+      memoryMiB: "512",
+      taskRole: matchMakeServiceTaskRole,
+      runtimePlatform: {
+        cpuArchitecture: ecs.CpuArchitecture.ARM64,
+        operatingSystemFamily: ecs.OperatingSystemFamily.LINUX,
       },
-    );
-    const matchMakeTaskDefinition = new ecs.TaskDefinition(
-      this,
-      ",match-make-taskdef",
-      {
-        compatibility: ecs.Compatibility.FARGATE,
-        cpu: "256",
-        memoryMiB: "512",
-        taskRole: matchMakeServiceTaskRole,
-        runtimePlatform: {
-          cpuArchitecture: ecs.CpuArchitecture.ARM64,
-          operatingSystemFamily: ecs.OperatingSystemFamily.LINUX,
-        },
-      },
-    );
+    });
     const matchMakeLogging = new ecs.AwsLogDriver({
       streamPrefix: `${props.service}__${props.stage}__match-make`,
     });
@@ -104,10 +96,7 @@ export class BackendEcsStack extends Stack {
       props.matchMakeEcrRepositoryName,
     );
     matchMakeTaskDefinition.addContainer(`match-make-container`, {
-      image: ecs.ContainerImage.fromEcrRepository(
-        matchMakeRepository,
-        props.dockerImageTag,
-      ),
+      image: ecs.ContainerImage.fromEcrRepository(matchMakeRepository, props.dockerImageTag),
       environment: {
         SERVICE: props.service,
         STAGE: props.stage,

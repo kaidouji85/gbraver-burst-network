@@ -26,13 +26,7 @@ export function initializeBrowserSDK(params: InitializeParams) {
         loginWith: {
           oauth: {
             domain: params.hostedUIDomain,
-            scopes: [
-              "openid",
-              "email",
-              "profile",
-              "phone",
-              "aws.cognito.signin.user.admin",
-            ],
+            scopes: ["openid", "email", "profile", "phone", "aws.cognito.signin.user.admin"],
             redirectSignIn: [params.ownURL],
             redirectSignOut: [params.ownURL],
             responseType: "code",

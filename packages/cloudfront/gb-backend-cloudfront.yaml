@@ -84,14 +84,9 @@ Resources:
             - "HEAD"
             - "GET"
           SmoothStreaming: false
-          CachePolicyId:
-            !FindInMap [AWSManagedPolicyIds, CachePolicy, CachingDisabled]
+          CachePolicyId: !FindInMap [AWSManagedPolicyIds, CachePolicy, CachingDisabled]
           OriginRequestPolicyId:
-            !FindInMap [
-              AWSManagedPolicyIds,
-              OriginRequestPolicy,
-              AllViewerExceptHostHeader,
-            ]
+            !FindInMap [AWSManagedPolicyIds, OriginRequestPolicy, AllViewerExceptHostHeader]
         Staging: false
         CustomErrorResponses: []
         ContinuousDeploymentPolicyId: ""

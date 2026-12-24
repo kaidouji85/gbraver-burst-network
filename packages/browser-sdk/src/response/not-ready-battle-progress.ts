@@ -16,9 +16,7 @@ export const NotReadyBattleProgressSchema = z.object({
  * @param data パース元オブジェクト
  * @returns パース結果
  */
-export function parseNotReadyBattleProgress(
-  data: unknown,
-): NotReadyBattleProgress | null {
+export function parseNotReadyBattleProgress(data: unknown): NotReadyBattleProgress | null {
   const result = NotReadyBattleProgressSchema.safeParse(data);
   return result.success ? result.data : null;
 }

@@ -40,11 +40,7 @@ const unmatchedEntry02: PrivateMatchEntry = {
 
 test("マッチングしたユーザ以外を返す", () => {
   const matching: PrivateMatching = [owner, matchedPlayer];
-  const entries: PrivateMatchEntry[] = [
-    matchedPlayerEntry,
-    unmatchedEntry01,
-    unmatchedEntry02,
-  ];
+  const entries: PrivateMatchEntry[] = [matchedPlayerEntry, unmatchedEntry01, unmatchedEntry02];
   expect(notChosenPrivateMatchEntries(matching, entries)).toEqual([
     unmatchedEntry01,
     unmatchedEntry02,

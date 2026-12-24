@@ -1,4 +1,5 @@
 import type { SendCommand } from "../../../src/request/sned-command";
+
 import { parseSendCommand } from "../../../src/request/sned-command";
 
 const sendCommand: SendCommand = {

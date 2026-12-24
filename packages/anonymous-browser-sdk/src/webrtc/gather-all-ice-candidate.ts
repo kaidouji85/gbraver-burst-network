@@ -5,9 +5,8 @@ import { SignalContainer } from "../abort-controller/signal-container";
  * @param error ICE Candidateの収集中に発生したエラー
  * @returns エラーメッセージ
  */
-export const createICECandidateErrorMessage = (
-  error: RTCPeerConnectionIceErrorEvent,
-) => `${error.errorCode} ${error.url} ${error.errorText}`;
+export const createICECandidateErrorMessage = (error: RTCPeerConnectionIceErrorEvent) =>
+  `${error.errorCode} ${error.url} ${error.errorText}`;
 
 /** ICE Candidateの収集結果 */
 type Result = {
@@ -29,10 +28,8 @@ export const gatherAllIceCandidates = (
   options?: Partial<SignalContainer>,
 ): Promise<Result> => {
   const signal = options?.signal;
-  let icecandidateHandler: ((event: RTCPeerConnectionIceEvent) => void) | null =
-    null;
-  let icecandidateErrorHandler:
-    ((event: RTCPeerConnectionIceErrorEvent) => void) | null = null;
+  let icecandidateHandler: ((event: RTCPeerConnectionIceEvent) => void) | null = null;
+  let icecandidateErrorHandler: ((event: RTCPeerConnectionIceErrorEvent) => void) | null = null;
   let onAbort: (() => void) | null = null;
   let candidates: RTCIceCandidate[] = [];
   let iceCandidateErrors: string[] = [];
@@ -71,10 +68,7 @@ export const gatherAllIceCandidates = (
       connection.removeEventListener("icecandidate", icecandidateHandler);
     }
     if (icecandidateErrorHandler) {
-      connection.removeEventListener(
-        "icecandidateerror",
-        icecandidateErrorHandler,
-      );
+      connection.removeEventListener("icecandidateerror", icecandidateErrorHandler);
     }
   });
 };

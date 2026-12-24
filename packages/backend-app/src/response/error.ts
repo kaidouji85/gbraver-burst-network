@@ -1,7 +1,7 @@
 /** エラー */
 export type Error = {
   action: "error";
-  /* eslint-disable @typescript-eslint/no-explicit-any */
+  /* oxlint-disable-next-line typescript/no-explicit-any */
   error: any;
 };
 

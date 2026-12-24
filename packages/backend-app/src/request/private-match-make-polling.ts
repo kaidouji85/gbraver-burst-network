@@ -21,9 +21,7 @@ export const privateMatchMakePollingSchema = z.object({
  * @param origin パース元
  * @returns パース結果
  */
-export function parsePrivateMatchMakePolling(
-  origin: unknown,
-): PrivateMatchMakePolling | null {
+export function parsePrivateMatchMakePolling(origin: unknown): PrivateMatchMakePolling | null {
   const result = privateMatchMakePollingSchema.safeParse(origin);
   return result.success ? result.data : null;
 }

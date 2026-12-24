@@ -8,7 +8,5 @@ export interface BattleCommandsFetcher {
    * @param players ゲーム参加プレイヤー
    * @returns 取得結果、取得できなかった場合はnull
    */
-  fetch(
-    players: [BattlePlayer, BattlePlayer],
-  ): Promise<[BattleCommand, BattleCommand] | null>;
+  fetch(players: [BattlePlayer, BattlePlayer]): Promise<[BattleCommand, BattleCommand] | null>;
 }

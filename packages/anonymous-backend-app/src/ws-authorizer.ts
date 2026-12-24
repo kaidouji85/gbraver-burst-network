@@ -14,10 +14,7 @@ const DYNAMO_AUTH_TOKENS_TABLE = process.env.DYNAMODB_AUTH_TOKENS_TABLE ?? "";
 /** DynamoDB ドキュメントクライアント */
 const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDB authTokens DAO */
-const dynamoAuthTokens = new DynamoAuthTokens(
-  dynamoDB,
-  DYNAMO_AUTH_TOKENS_TABLE,
-);
+const dynamoAuthTokens = new DynamoAuthTokens(dynamoDB, DYNAMO_AUTH_TOKENS_TABLE);
 
 /**
  * WebSocket 用のオーサライザ

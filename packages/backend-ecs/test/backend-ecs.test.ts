@@ -17,12 +17,10 @@ test("バックエンドECSスタックがスナップショットと一致し�
       "subnet-0123456789abcdef2",
     ],
     websocketAPIID: "MyWebsocketAPIID",
-    connectionsTableARN:
-      "arn:aws:dynamodb:ap-northeast-1:123456789012:table/MyConnectionsTable",
+    connectionsTableARN: "arn:aws:dynamodb:ap-northeast-1:123456789012:table/MyConnectionsTable",
     casualMatchEntriesTableARN:
       "arn:aws:dynamodb:ap-northeast-1:123456789012:table/MyCasualMatchEntriesTable",
-    battlesTableARN:
-      "arn:aws:dynamodb:ap-northeast-1:123456789012:table/MyBattlesTable",
+    battlesTableARN: "arn:aws:dynamodb:ap-northeast-1:123456789012:table/MyBattlesTable",
     matchMakeEcrRepositoryName: "MyMatchMakeRepositoryName",
     dockerImageTag: "MyDockerImageTag",
   });

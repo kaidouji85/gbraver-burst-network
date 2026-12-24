@@ -124,17 +124,13 @@ class HostAnonymousSDKImpl implements HostAnonymousSDK {
   /** @override */
   disconnectWebSocket() {
     this.#websocketConnection.gracefulDisconnect();
-    this.#abortManager
-      .getAbortController()
-      .abort(createAbortError("WebSocket disconnected"));
+    this.#abortManager.getAbortController().abort(createAbortError("WebSocket disconnected"));
   }
 
   /** @override */
   disconnectWebRTC() {
     this.#webRTCConnection.disconnect();
-    this.#abortManager
-      .getAbortController()
-      .abort(createAbortError("WebRTC disconnected"));
+    this.#abortManager.getAbortController().abort(createAbortError("WebRTC disconnected"));
   }
 }
 
@@ -146,8 +142,6 @@ type CreateHostAnonymousSDKOptions = HostAnonymousSDKImplOptions;
  * @param options SDK生成のオプション
  * @returns ホスト用匿名バックエンドSDKのインスタンス
  */
-export function createHostAnonymousSDK(
-  options: CreateHostAnonymousSDKOptions,
-): HostAnonymousSDK {
+export function createHostAnonymousSDK(options: CreateHostAnonymousSDKOptions): HostAnonymousSDK {
   return new HostAnonymousSDKImpl(options);
 }

@@ -27,21 +27,13 @@ export class PrivateMatchRoomOwnerRematch implements UseCase {
 
   /** @override */
   async execute(): Promise<void> {
-    const room = await this.#sdk.createPrivateMatchRoom(
-      PLAYER_01_ARMDOZER,
-      PLAYER_01_PILOT,
-    );
+    const room = await this.#sdk.createPrivateMatchRoom(PLAYER_01_ARMDOZER, PLAYER_01_PILOT);
     console.log(room.roomID);
     const battle = await room.waitUntilMatching();
     battle.suddenlyBattleEndNotifier().subscribe(() => {
       console.log("suddenly battle end");
     });
-    console.log(
-      "first battle",
-      battle.player,
-      battle.enemy,
-      battle.initialState,
-    );
+    console.log("first battle", battle.player, battle.enemy, battle.initialState);
 
     await executePlayer01Battle(battle);
     const rematchRoom = battle.getRematchRoom();

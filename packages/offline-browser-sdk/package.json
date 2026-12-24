@@ -1,54 +1,49 @@
 {
   "name": "@gbraver-burst-network/offline-browser-sdk",
-  "description": "gbraver burst offline browser sdk",
   "version": "3.1.1",
-  "author": "Y.Takeuchi",
-  "bugs": {
-    "url": "https://github.com/kaidouji85/gbraver-burst-network/issues",
-    "email": "kaidouji85@gmail.com"
-  },
-  "dependencies": {
-    "rxjs": "^7.8.2",
-    "socket.io-client": "^4.8.4"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "gbraver-burst-core": "^1.48.0",
-    "npm-run-all": "^4.1.5",
-    "prettier": "3.10.3",
-    "rimraf": "^6.1.5",
-    "typescript-eslint": "^8.76.0",
-    "zod": "^4.6.7"
-  },
-  "files": [
-    "lib"
-  ],
-  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/offline-browser-sdk#readme",
+  "description": "gbraver burst offline browser sdk",
   "keywords": [
     "browser",
     "gbraver-burst",
     "offline",
     "sdk"
   ],
-  "license": "MIT",
-  "main": "lib/index.js",
-  "peerDependencies": {
-    "gbraver-burst-core": "^1.46.0",
-    "zod": "^4.6.7"
+  "homepage": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/offline-browser-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/kaidouji85/gbraver-burst-network/issues",
+    "email": "kaidouji85@gmail.com"
   },
+  "license": "MIT",
+  "author": "Y.Takeuchi",
   "repository": "https://github.com/kaidouji85/gbraver-burst-network/tree/develop/packages/offline-browser-sdk",
+  "files": [
+    "lib"
+  ],
+  "main": "lib/index.js",
   "scripts": {
     "build": "run-s clean transpile",
     "clean": "rimraf lib",
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
     "dependency-check": "depcruise src",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
     "transpile": "tsc -d --outDir lib",
     "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.2",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "dependency-cruiser": "^18.9.1",
+    "gbraver-burst-core": "^1.48.0",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^6.1.5",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "gbraver-burst-core": "^1.46.0",
+    "zod": "^4.6.7"
   }
 }

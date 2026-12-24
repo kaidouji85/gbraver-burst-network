@@ -65,16 +65,14 @@ export class GuestWebRTCConnectionManager {
   } {
     const signal = options?.signal;
     if (this.#connectionState.type === "disconnected") {
-      const connectionPromise = this.#authToken
-        .getOrIssueAuthToken({ signal })
-        .then((authToken) =>
-          createRTCPeerConnection({
-            anonymousBackendApiURL: this.#anonymousBackendApiURL,
-            coturnDomainName: this.#coturnDomainName,
-            authToken: authToken.token,
-            signal,
-          }),
-        );
+      const connectionPromise = this.#authToken.getOrIssueAuthToken({ signal }).then((authToken) =>
+        createRTCPeerConnection({
+          anonymousBackendApiURL: this.#anonymousBackendApiURL,
+          coturnDomainName: this.#coturnDomainName,
+          authToken: authToken.token,
+          signal,
+        }),
+      );
       const dataChannelPromise = connectionPromise.then((connection) =>
         waitUntilDataChannel(connection, { signal }),
       );
@@ -93,12 +91,8 @@ export class GuestWebRTCConnectionManager {
    */
   disconnect() {
     if (this.#connectionState.type === "connected") {
-      this.#connectionState.connectionPromise.then((connection) =>
-        connection.close(),
-      );
-      this.#connectionState.dataChannelPromise.then((channel) =>
-        channel.close(),
-      );
+      this.#connectionState.connectionPromise.then((connection) => connection.close());
+      this.#connectionState.dataChannelPromise.then((channel) => channel.close());
     }
     this.#connectionState = { type: "disconnected" };
   }

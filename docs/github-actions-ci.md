@@ -16,11 +16,7 @@
     {
       "Sid": "VisualEditor0",
       "Effect": "Allow",
-      "Action": [
-        "s3:*",
-        "cloudformation:DescribeStackResource",
-        "ssm:GetParameter"
-      ],
+      "Action": ["s3:*", "cloudformation:DescribeStackResource", "ssm:GetParameter"],
       "Resource": "*"
     }
   ]

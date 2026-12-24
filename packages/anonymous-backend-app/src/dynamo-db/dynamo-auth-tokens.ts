@@ -9,8 +9,7 @@ import { AuthToken } from "../core/auth-token";
  * @param token トークン
  * @returns ハッシュ化したトークン
  */
-const toTokenHash = (token: string): string =>
-  createHash("sha256").update(token).digest("hex");
+const toTokenHash = (token: string): string => createHash("sha256").update(token).digest("hex");
 
 /**
  * DynamoDBスキーマ AuthToken

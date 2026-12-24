@@ -28,9 +28,7 @@ export const EnterPrivateMatchRoomSchema = z.object({
  * @param origin パース元
  * @returns パース結果
  */
-export function parseEnterPrivateMatchRoom(
-  origin: unknown,
-): EnterPrivateMatchRoom | null {
+export function parseEnterPrivateMatchRoom(origin: unknown): EnterPrivateMatchRoom | null {
   const result = EnterPrivateMatchRoomSchema.safeParse(origin);
   return result.success ? result.data : null;
 }

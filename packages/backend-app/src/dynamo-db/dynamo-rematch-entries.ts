@@ -1,10 +1,7 @@
 import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 import { z } from "zod";
 
-import {
-  RematchEntry,
-  RematchEntrySchema,
-} from "../core/matching/rematch/rematch-entry";
+import { RematchEntry, RematchEntrySchema } from "../core/matching/rematch/rematch-entry";
 import { RematchRoomID } from "../core/matching/rematch/rematch-room";
 import { UserID } from "../core/user";
 
@@ -51,9 +48,7 @@ export class DynamoRematchEntries {
         ":roomID": roomID,
       },
     });
-    return result.Items
-      ? z.array(DynamoRematchEntrySchema).parse(result.Items)
-      : [];
+    return result.Items ? z.array(DynamoRematchEntrySchema).parse(result.Items) : [];
   }
 
   /**

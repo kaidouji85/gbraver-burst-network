@@ -1,11 +1,7 @@
 import { HostAnonymousSDK } from "@gbraver-burst-network/anonymous-browser-sdk";
 
 import { waitTime } from "../wait-time";
-import {
-  executeHostBattle,
-  HOST_ARMDOZER,
-  HOST_PILOT,
-} from "./execute-battle/execute-host-battle";
+import { executeHostBattle, HOST_ARMDOZER, HOST_PILOT } from "./execute-battle/execute-host-battle";
 import { UseCase } from "./use-case";
 
 /** ホスト側プレイヤー */

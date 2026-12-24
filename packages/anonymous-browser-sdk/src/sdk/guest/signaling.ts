@@ -30,8 +30,7 @@ export const signaling = async (
     connection: RTCPeerConnection;
   } & SignalContainer,
 ): Promise<boolean> => {
-  const { roomID, spanId, frontendLog, websocket, connection, signal } =
-    options;
+  const { roomID, spanId, frontendLog, websocket, connection, signal } = options;
   if (signal.aborted) {
     return Promise.reject(signal.reason);
   }
@@ -53,10 +52,7 @@ export const signaling = async (
           connection.addIceCandidate(iceCandidate);
         });
       }),
-      fromEvent<RTCPeerConnectionIceEvent>(
-        connection,
-        "icecandidate",
-      ).subscribe((event) => {
+      fromEvent<RTCPeerConnectionIceEvent>(connection, "icecandidate").subscribe((event) => {
         joinRoomAcceptedPromise.then((joinRoomAccepted) => {
           if (joinRoomAccepted && event.candidate) {
             sendToWSSignal(websocket, {
@@ -67,19 +63,18 @@ export const signaling = async (
           }
         });
       }),
-      fromEvent<RTCPeerConnectionIceErrorEvent>(
-        connection,
-        "icecandidateerror",
-      ).subscribe((event) => {
-        frontendLog.log(
-          {
-            type: "ICE_CANDIDATE_ERROR",
-            spanId,
-            error: createICECandidateErrorMessage(event),
-          },
-          { signal },
-        );
-      }),
+      fromEvent<RTCPeerConnectionIceErrorEvent>(connection, "icecandidateerror").subscribe(
+        (event) => {
+          frontendLog.log(
+            {
+              type: "ICE_CANDIDATE_ERROR",
+              spanId,
+              error: createICECandidateErrorMessage(event),
+            },
+            { signal },
+          );
+        },
+      ),
     ];
 
     const joinRoomAccepted = await joinRoomAcceptedPromise;
@@ -100,8 +95,7 @@ export const signaling = async (
     });
     await waitUntilConnected(connection, { signal });
 
-    const selectedLocalIceCandidateSummary =
-      await getSelectedIceCandidateSummary(connection);
+    const selectedLocalIceCandidateSummary = await getSelectedIceCandidateSummary(connection);
     if (selectedLocalIceCandidateSummary !== null) {
       await frontendLog.log(
         {

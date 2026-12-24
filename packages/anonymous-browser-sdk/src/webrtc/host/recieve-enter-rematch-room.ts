@@ -1,9 +1,6 @@
 import { SignalContainer } from "../../abort-controller/signal-container";
 import { parseJSON } from "../../json/parse";
-import {
-  EnterRematchRoom,
-  EnterRematchRoomSchema,
-} from "../guest/guest-message";
+import { EnterRematchRoom, EnterRematchRoomSchema } from "../guest/guest-message";
 
 /**
  * ゲストからrematchRoomIDが一致した「EnterRematch」メッセージを待ち受ける

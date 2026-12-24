@@ -48,9 +48,7 @@ export const createSignalingChannel = (options: {
  * @param signalingChannel シグナリングチャネル
  * @returns 取得結果
  */
-export const getChannelConnectionIds = (
-  signalingChannel: SignalingChannel,
-): string[] => [
+export const getChannelConnectionIds = (signalingChannel: SignalingChannel): string[] => [
   signalingChannel.hostConnectionId,
   signalingChannel.guestConnectionId,
 ];
