@@ -1,5 +1,16 @@
 # @gbraver-burst-network/local-webrtc-stub
 
+## 4.0.0
+
+### Major Changes
+
+- typescript7にアップグレード
+
+### Patch Changes
+
+- Updated dependencies
+  - @gbraver-burst-network/anonymous-browser-sdk@4.0.0
+
 ## 3.1.1
 
 ### Patch Changes

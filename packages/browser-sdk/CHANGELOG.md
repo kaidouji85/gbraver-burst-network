@@ -1,5 +1,11 @@
 # @gbraver-burst-network/browser-sdk
 
+## 4.0.0
+
+### Major Changes
+
+- typescript7にアップグレード
+
 ## 3.1.1
 
 ### Patch Changes

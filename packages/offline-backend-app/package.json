@@ -1,6 +1,6 @@
 {
   "name": "@gbraver-burst-network/offline-backend-app",
-  "version": "3.1.1",
+  "version": "4.0.0",
   "private": true,
   "description": "gbraver burst offline backend app",
   "license": "MIT",

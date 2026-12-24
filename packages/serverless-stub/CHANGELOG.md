@@ -1,5 +1,16 @@
 # @gbraver-burst-network/serverless-stub
 
+## 4.0.0
+
+### Major Changes
+
+- typescript7にアップグレード
+
+### Patch Changes
+
+- Updated dependencies
+  - @gbraver-burst-network/browser-sdk@4.0.0
+
 ## 3.1.1
 
 ### Patch Changes

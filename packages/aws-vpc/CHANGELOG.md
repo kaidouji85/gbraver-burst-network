@@ -1,5 +1,11 @@
 # @gbraver-burst-network/aws-vpc
 
+## 4.0.0
+
+### Major Changes
+
+- typescript7にアップグレード
+
 ## 3.1.1
 
 ### Patch Changes
