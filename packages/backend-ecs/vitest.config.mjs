@@ -5,7 +5,6 @@ export default defineConfig({
     environment: "node",
     globals: true,
     include: ["test/**/*.test.ts"],
-    maxWorkers: 1,
     testTimeout: 30_000,
     coverage: {
       reportsDirectory: "coverage",
