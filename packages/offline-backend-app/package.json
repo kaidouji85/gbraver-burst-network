@@ -13,7 +13,7 @@
     "dependency-check": "depcruise src",
     "lint": "oxlint .",
     "lint-fix": "oxlint --fix .",
-    "start": "ts-node src/index.ts",
+    "start": "tsx src/index.ts",
     "test": "vitest run",
     "type-check": "tsc --noEmit"
   },
@@ -33,7 +33,7 @@
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "dependency-cruiser": "^18.9.1",
-    "ts-node": "^10.9.2",
+    "tsx": "^4.23.16",
     "vitest": "^5.1.2"
   }
 }
