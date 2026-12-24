@@ -26,7 +26,7 @@ const kanaIndexes = (...indexes: number[]) =>
   });
 
 afterEach(() => {
-  vi.clearAllMocks();
+  vi.restoreAllMocks();
 });
 
 test("NGワードを含まないルームIDを返す", () => {
