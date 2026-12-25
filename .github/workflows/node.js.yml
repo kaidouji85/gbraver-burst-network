@@ -7,6 +7,7 @@ on:
     branches: [master, develop]
 permissions:
   contents: read
+  id-token: write
 env:
   NODE_JS_VERSION: 24.x
   AWS_REGION: ${{ vars.AWS_REGION }}
