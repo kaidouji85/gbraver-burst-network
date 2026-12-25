@@ -31,8 +31,17 @@
 ActionsのSecretsを設定する。
 以下が設定内容である。
 
-| シークレット名        | 値                                        |
+| Name                  | Value                                     |
 | --------------------- | ----------------------------------------- |
 | SERVERLESS_ACCESS_KEY | serverless dashboardから発行したaccesskey |
-| AWS_ACCESS_KEY_ID     | AWS IAMユーザー アクセスキーID            |
-| AWS_SECRET_ACCESS_KEY | AWS IAMユーザー シークレットキー          |
+
+## Variables設定
+
+[ここ](https://docs.github.com/ja/actions/security-guides/using-secrets-in-github-actions)を参考にGitHub
+ActionsのVariablesを設定する。
+以下が設定内容である。
+
+| Name                | Value                                        |
+| ------------------- | -------------------------------------------- |
+| AWS_REGION          | AWSのリージョン                              |
+| AWS_ASSUME_ROLE_ARN | GitHub Actionsに割り当てられるIAMロールのARN |
