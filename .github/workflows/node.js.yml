@@ -27,7 +27,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ env.AWS_ASSUME_ROLE_ARN }}
-          role-session-name: ci/cd session
+          role-session-name: gbraverb-burst-test
           aws-region: ${{ env.AWS_REGION }}
       - run: shellcheck -x *.bash
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -46,7 +46,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ env.AWS_ASSUME_ROLE_ARN }}
-          role-session-name: ci/cd session
+          role-session-name: gbraverb-burst-build
           aws-region: ${{ env.AWS_REGION }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
