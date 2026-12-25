@@ -7,11 +7,14 @@ on:
     branches: [master, develop]
 permissions:
   contents: read
+  id-token: write
 env:
   NODE_JS_VERSION: 24.x
+  # serverless frameworkをビルドするためには、serverless framework、AWSのログインが必要となる
+  # そのため、認証に必要な情報を環境変数として設定している
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  AWS_ASSUME_ROLE_ARN: ${{ vars.AWS_ASSUME_ROLE_ARN }}
   SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
-  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
   WS_API_DOMAIN_NAME: test-domain-name # ビルド用のダミー値
   WS_API_CERT_ARN: test-certificate-arn # ビルド用のダミー値
   WS_SIGNAL_DOMAIN_NAME: test-signal-domain-name # ビルド用のダミー値
@@ -36,6 +39,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: configure aws credentials
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ env.AWS_ASSUME_ROLE_ARN }}
+          role-session-name: gbraverb-burst-build
+          aws-region: ${{ env.AWS_REGION }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_JS_VERSION }}
