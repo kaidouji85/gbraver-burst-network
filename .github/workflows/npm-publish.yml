@@ -6,6 +6,8 @@ permissions:
   contents: read
   id-token: write
 env:
+  # serverless frameworkをビルドするためには、serverless framework、AWSのログインが必要となる
+  # そのため、認証に必要な情報を環境変数として設定している
   AWS_REGION: ${{ vars.AWS_REGION }}
   AWS_ASSUME_ROLE_ARN: ${{ vars.AWS_ASSUME_ROLE_ARN }}
   SERVERLESS_ACCESS_KEY: ${{ secrets.SERVERLESS_ACCESS_KEY }}
