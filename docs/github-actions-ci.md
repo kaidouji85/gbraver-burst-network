@@ -6,17 +6,17 @@
 
 - [ここ](https://docs.npmjs.com/trusted-publishers)を参考に、npmとGitHub ActionsをOIDC連携する
 - [ここ](https://docs.github.com/ja/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)を参考に、AWSとGitHub ActionsをOIDC連携する
+  - AWS IAM IDプロバイダの許可ポリシーは「sls-cli用IAMポリシー」を参照
 - serverless dashboardにサインインし、[このページ](https://app.serverless.com/settings/accessKeys)からaccesskeyを生成する
-- AWSで「SlsCli用IAMポリシー」をアタッチしたIAMユーザーを作成し、アクセスキーIDとシークレットキーを控えておく
 
-**SlsCli用IAMポリシー**
+**sls-cli用IAMポリシー**
 
 ```json
 {
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "VisualEditor0",
+      "Sid": "slsCli",
       "Effect": "Allow",
       "Action": ["s3:*", "cloudformation:DescribeStackResource", "ssm:GetParameter"],
       "Resource": "*"
