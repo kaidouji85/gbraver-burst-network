@@ -4,6 +4,8 @@
 
 ## 事前作業
 
+- [ここ](https://docs.npmjs.com/trusted-publishers)を参考に、npmとGitHub ActionsをOIDC連携する
+- [ここ](https://docs.github.com/ja/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)を参考に、AWSとGitHub ActionsをOIDC連携する
 - serverless dashboardにサインインし、[このページ](https://app.serverless.com/settings/accessKeys)からaccesskeyを生成する
 - AWSで「SlsCli用IAMポリシー」をアタッチしたIAMユーザーを作成し、アクセスキーIDとシークレットキーを控えておく
 
