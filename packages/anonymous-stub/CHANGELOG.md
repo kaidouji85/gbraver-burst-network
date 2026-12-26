@@ -1,5 +1,16 @@
 # @gbraver-burst-network/local-webrtc-stub
 
+## 4.1.0
+
+### Minor Changes
+
+- Gブレイバーバーストコアをアップデートした
+
+### Patch Changes
+
+- Updated dependencies
+  - @gbraver-burst-network/anonymous-browser-sdk@4.1.0
+
 ## 4.0.0
 
 ### Major Changes

@@ -1,5 +1,16 @@
 # @gbraver-burst-network/serverless-stub
 
+## 4.1.0
+
+### Minor Changes
+
+- Gブレイバーバーストコアをアップデートした
+
+### Patch Changes
+
+- Updated dependencies
+  - @gbraver-burst-network/browser-sdk@4.1.0
+
 ## 4.0.0
 
 ### Major Changes
