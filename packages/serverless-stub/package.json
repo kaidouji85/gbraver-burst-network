@@ -1,6 +1,6 @@
 {
   "name": "@gbraver-burst-network/serverless-stub",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "gbraver burst network stub.",
   "license": "MIT",
@@ -22,7 +22,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@gbraver-burst-network/browser-sdk": "4.0.0",
+    "@gbraver-burst-network/browser-sdk": "4.1.0",
     "gbraver-burst-core": "^3.0.0"
   },
   "devDependencies": {

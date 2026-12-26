@@ -1,5 +1,11 @@
 # @gbraver-burst-network/offline-backend-app
 
+## 4.1.0
+
+### Minor Changes
+
+- Gブレイバーバーストコアをアップデートした
+
 ## 4.0.0
 
 ### Major Changes
