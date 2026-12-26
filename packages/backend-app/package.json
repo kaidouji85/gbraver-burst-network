@@ -34,7 +34,7 @@
     "@aws-sdk/lib-dynamodb": "^3.1197.0",
     "aws-jwt-verify": "^5.2.1",
     "dotenv": "^18.0.10",
-    "gbraver-burst-core": "^2.0.0",
+    "gbraver-burst-core": "^3.0.0",
     "nanoid": "^6.0.2",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
