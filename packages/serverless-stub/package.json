@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@gbraver-burst-network/browser-sdk": "4.0.0",
-    "gbraver-burst-core": "^2.0.0"
+    "gbraver-burst-core": "^3.0.0"
   },
   "devDependencies": {
     "dependency-cruiser": "^18.9.1",
