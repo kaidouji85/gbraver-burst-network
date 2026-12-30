@@ -1,11 +1,6 @@
 import { EMPTY_PLAYER } from "gbraver-burst-core";
 
-import {
-  Battle,
-  BattleID,
-  BattlePlayer,
-  FlowID,
-} from "../../../../src/core/battle/battle";
+import { Battle, BattleID, BattlePlayer, FlowID } from "../../../../src/core/battle/battle";
 import { BattleCommand } from "../../../../src/core/battle/battle-command";
 import {
   CanBattleProgressQueryFromPoller,
@@ -88,9 +83,7 @@ test("バトルID、フローIDが一致していればバトル進行できる"
     ...query,
     userID: otherPlayer.userID,
   });
-  expect(
-    canProgressBattle(query, battle, [pollerPlayerCommand, otherPlayerCommand]),
-  ).toBe(true);
+  expect(canProgressBattle(query, battle, [pollerPlayerCommand, otherPlayerCommand])).toBe(true);
 });
 
 test("フローIDが一致していなければバトル進行できない", () => {
@@ -103,9 +96,7 @@ test("フローIDが一致していなければバトル進行できない", () 
     ...query,
     userID: otherPlayer.userID,
   });
-  expect(
-    canProgressBattle(query, battle, [pollerPlayerCommand, otherPlayerCommand]),
-  ).toBe(false);
+  expect(canProgressBattle(query, battle, [pollerPlayerCommand, otherPlayerCommand])).toBe(false);
 });
 
 test("バトルIDが一致していなければバトル進行できない", () => {
@@ -118,7 +109,5 @@ test("バトルIDが一致していなければバトル進行できない", () 
     ...query,
     userID: otherPlayer.userID,
   });
-  expect(
-    canProgressBattle(query, battle, [pollerPlayerCommand, otherPlayerCommand]),
-  ).toBe(false);
+  expect(canProgressBattle(query, battle, [pollerPlayerCommand, otherPlayerCommand])).toBe(false);
 });

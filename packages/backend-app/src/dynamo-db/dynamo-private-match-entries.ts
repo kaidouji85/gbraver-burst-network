@@ -40,9 +40,7 @@ export class DynamoPrivateMatchEntries {
    * @param roomID ルームID
    * @returns 取得結果
    */
-  async getEntries(
-    roomID: PrivateMatchRoomID,
-  ): Promise<DynamoPrivateMatchEntry[]> {
+  async getEntries(roomID: PrivateMatchRoomID): Promise<DynamoPrivateMatchEntry[]> {
     const result = await this.#dynamoDB.query({
       TableName: this.#tableName,
       KeyConditionExpression: "#hash = :roomID",
@@ -53,9 +51,7 @@ export class DynamoPrivateMatchEntries {
         ":roomID": roomID,
       },
     });
-    return result.Items
-      ? z.array(DynamoPrivateMatchEntrySchema).parse(result.Items)
-      : [];
+    return result.Items ? z.array(DynamoPrivateMatchEntrySchema).parse(result.Items) : [];
   }
 
   /**

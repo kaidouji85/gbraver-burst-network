@@ -4,7 +4,5 @@
  * @returns trueであればConditionalCheckFailedException、そうでなければfalse
  */
 export function isConditionalCheckFailedException(error: unknown): boolean {
-  return (
-    error instanceof Error && error.name === "ConditionalCheckFailedException"
-  );
+  return error instanceof Error && error.name === "ConditionalCheckFailedException";
 }

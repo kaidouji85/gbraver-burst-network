@@ -5,11 +5,7 @@ import { Notifier } from "./api-gateway/notifier";
 import { Battle, BattlePlayer } from "./core/battle/battle";
 import { BattleCommandsFetcher } from "./core/battle/battle-commands-fetcher";
 import { canProgressBattle } from "./core/battle/can-battle-progress";
-import {
-  BattleContinue,
-  BattleEnd,
-  progressBattle,
-} from "./core/battle/progress-battle";
+import { BattleContinue, BattleEnd, progressBattle } from "./core/battle/progress-battle";
 import { Connection } from "./core/connection/connection";
 import { createRematchRoom } from "./core/matching/rematch/create-rematch-room";
 import { createDynamoBattleCommands } from "./dynamo-db/create-dynamo-battle-commands";
@@ -38,11 +34,7 @@ const STAGE = process.env.STAGE ?? "";
 const WEBSOCKET_API_ID = process.env.WEBSOCKET_API_ID ?? "";
 
 /** WebSocket API Gatewayエンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** WebSocket API Gateway 管理オブジェクト */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** クライアントへのメッセージ通知オブジェクト */
@@ -55,30 +47,22 @@ const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
 /** battles テーブル DAO */
 const dynamoBattles = createDynamoBattles(dynamoDB, SERVICE, STAGE);
 /** battle-commands テーブル DAO */
-const dynamoBattleCommands = createDynamoBattleCommands(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoBattleCommands = createDynamoBattleCommands(dynamoDB, SERVICE, STAGE);
 /** rematch-rooms テーブル DAO */
 const dynamoRematchRooms = createDynamoRematchRooms(dynamoDB, SERVICE, STAGE);
 
 /** DynamoDBからゲーム参加プレイヤーのバトルコマンドを取得するポート */
-const battleCommandsFetcher: BattleCommandsFetcher =
-  new DynamoBattleCommandsFetcher(dynamoBattleCommands);
+const battleCommandsFetcher: BattleCommandsFetcher = new DynamoBattleCommandsFetcher(
+  dynamoBattleCommands,
+);
 
 /**
  * 「リクエストボディが不正」でAPIを終了する
  * @param event イベント
  * @returns websocket apiに返すデータ
  */
-async function endWithInvalidRequestBody(
-  event: WebsocketAPIEvent,
-): Promise<WebsocketAPIResponse> {
-  await notifier.notifyToClient(
-    event.requestContext.connectionId,
-    INVALID_REQUEST_BODY_ERROR,
-  );
+async function endWithInvalidRequestBody(event: WebsocketAPIEvent): Promise<WebsocketAPIResponse> {
+  await notifier.notifyToClient(event.requestContext.connectionId, INVALID_REQUEST_BODY_ERROR);
   return invalidRequestBody;
 }
 
@@ -90,10 +74,7 @@ async function endWithInvalidRequestBody(
 async function endWithNotReadyBattleProgress(
   event: WebsocketAPIEvent,
 ): Promise<WebsocketAPIResponse> {
-  await notifier.notifyToClient(
-    event.requestContext.connectionId,
-    NOT_READY_BATTLE_PROGRESS,
-  );
+  await notifier.notifyToClient(event.requestContext.connectionId, NOT_READY_BATTLE_PROGRESS);
   return webSocketAPIResponseOfNotReadyBattleProgress;
 }
 
@@ -140,9 +121,7 @@ async function endWithGameEnd(options: {
         },
       }) as const,
   );
-  await Promise.all(
-    notifiers.map((v) => notifier.notifyToClient(v.connectionId, v.data)),
-  );
+  await Promise.all(notifiers.map((v) => notifier.notifyToClient(v.connectionId, v.data)));
   return webSocketAPIResponseOfSendCommandSuccess;
 }
 
@@ -151,9 +130,7 @@ async function endWithGameEnd(options: {
  * @param battleContinue バトル継続情報
  * @returns websocket apiに返すデータ
  */
-async function endWithGameContinue(
-  battleContinue: BattleContinue,
-): Promise<WebsocketAPIResponse> {
+async function endWithGameContinue(battleContinue: BattleContinue): Promise<WebsocketAPIResponse> {
   const { battle, update } = battleContinue;
   const notifiers = battle.players.map(
     (v) =>
@@ -194,9 +171,7 @@ export async function battleProgressPolling(
     return await endWithNotReadyBattleProgress(event);
   }
 
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   const isNotPoller = user.userID !== battle.poller;
   if (isNotPoller) {
     return await endWithNotReadyBattleProgress(event);

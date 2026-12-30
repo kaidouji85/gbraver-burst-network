@@ -44,8 +44,7 @@ export async function privateMatchMakePolling(
     async (e: MessageEvent, resolve: Resolve<BattleStart>, reject: Reject) => {
       try {
         const data = parseJSON(e.data);
-        const cloudNotPrivateMatchMaking =
-          parseCouldNotPrivateMatchMaking(data);
+        const cloudNotPrivateMatchMaking = parseCouldNotPrivateMatchMaking(data);
         const isOverPollingCount = maxPollingCount <= pollingCount;
         if (cloudNotPrivateMatchMaking && isOverPollingCount) {
           reject(new Error("max polling count over"));

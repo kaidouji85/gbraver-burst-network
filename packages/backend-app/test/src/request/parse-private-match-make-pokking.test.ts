@@ -10,9 +10,7 @@ const privateMatchMakePolling: PrivateMatchMakePolling = {
 };
 
 test("PrivateMatchMakePollingはパースできる", () => {
-  expect(parsePrivateMatchMakePolling(privateMatchMakePolling)).toEqual(
-    privateMatchMakePolling,
-  );
+  expect(parsePrivateMatchMakePolling(privateMatchMakePolling)).toEqual(privateMatchMakePolling);
 });
 
 test("余計なプロパティは削除される", () => {

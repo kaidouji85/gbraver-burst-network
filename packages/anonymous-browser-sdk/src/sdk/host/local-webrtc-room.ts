@@ -104,17 +104,19 @@ export class LocalWebRTCRoomImpl implements LocalWebRTCRoom {
 
     const websocket = await this.#websocketConnection.getOrCreate({ signal });
     const signalingID = await this.#signaling(websocket, signal);
-    const { dataChannel, connection } =
-      await this.#webRTCConnection.getOrCreateConnection({
-        signal,
-      });
+    const { dataChannel, connection } = await this.#webRTCConnection.getOrCreateConnection({
+      signal,
+    });
     await hostPingPongCheck({ dataChannel, signal });
     await deleteSignalingChannel({ signalingID, websocket, signal });
     this.#websocketConnection.gracefulDisconnect();
 
     const flowID = nanoid();
-    const { armdozerId: guestArmdozerId, pilotId: guestPilotId } =
-      await requestSelectedPlayer({ dataChannel, flowID, signal });
+    const { armdozerId: guestArmdozerId, pilotId: guestPilotId } = await requestSelectedPlayer({
+      dataChannel,
+      flowID,
+      signal,
+    });
     const battleSDK = new HostBattleSDK({
       hostArmdozerId: this.#hostArmdozerId,
       hostPilotId: this.#hostPilotId,
@@ -147,14 +149,12 @@ export class LocalWebRTCRoomImpl implements LocalWebRTCRoom {
 
     let unSubscribers: Unsubscribable[] = [];
     try {
-      await this.#frontendLog.log(
-        { type: "SIGNALING_START", spanId: this.#spanId },
-        { signal },
-      );
+      await this.#frontendLog.log({ type: "SIGNALING_START", spanId: this.#spanId }, { signal });
 
       const signalingID = await waitUntilMatching({ websocket, signal });
-      const { connection, dataChannel } =
-        await this.#webRTCConnection.getOrCreateConnection({ signal });
+      const { connection, dataChannel } = await this.#webRTCConnection.getOrCreateConnection({
+        signal,
+      });
 
       let isRemoteDescriptionSet = false;
       const pendingIceCandidates: RTCIceCandidateInit[] = [];
@@ -168,10 +168,7 @@ export class LocalWebRTCRoomImpl implements LocalWebRTCRoom {
             pendingIceCandidates.push(iceCandidate);
           }
         }),
-        fromEvent<RTCPeerConnectionIceEvent>(
-          connection,
-          "icecandidate",
-        ).subscribe((event) => {
+        fromEvent<RTCPeerConnectionIceEvent>(connection, "icecandidate").subscribe((event) => {
           if (event.candidate) {
             sendToWSSignal(websocket, {
               action: "send-ice-candidate",
@@ -180,19 +177,18 @@ export class LocalWebRTCRoomImpl implements LocalWebRTCRoom {
             });
           }
         }),
-        fromEvent<RTCPeerConnectionIceErrorEvent>(
-          connection,
-          "icecandidateerror",
-        ).subscribe((event) => {
-          this.#frontendLog.log(
-            {
-              type: "ICE_CANDIDATE_ERROR",
-              spanId: this.#spanId,
-              error: createICECandidateErrorMessage(event),
-            },
-            { signal },
-          );
-        }),
+        fromEvent<RTCPeerConnectionIceErrorEvent>(connection, "icecandidateerror").subscribe(
+          (event) => {
+            this.#frontendLog.log(
+              {
+                type: "ICE_CANDIDATE_ERROR",
+                spanId: this.#spanId,
+                error: createICECandidateErrorMessage(event),
+              },
+              { signal },
+            );
+          },
+        ),
       ];
 
       const sdp = await connection.createOffer();
@@ -213,12 +209,8 @@ export class LocalWebRTCRoomImpl implements LocalWebRTCRoom {
         waitUntilDataChannelOpen(dataChannel, { signal }),
       ]);
 
-      await this.#frontendLog.log(
-        { type: "SIGNALING_END", spanId: this.#spanId },
-        { signal },
-      );
-      const selectedLocalIceCandidateSummary =
-        await getSelectedIceCandidateSummary(connection);
+      await this.#frontendLog.log({ type: "SIGNALING_END", spanId: this.#spanId }, { signal });
+      const selectedLocalIceCandidateSummary = await getSelectedIceCandidateSummary(connection);
       if (selectedLocalIceCandidateSummary !== null) {
         await this.#frontendLog.log(
           {

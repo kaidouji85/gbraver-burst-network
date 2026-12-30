@@ -42,10 +42,7 @@ const entry03: PrivateMatchEntry = {
 };
 
 test("ルーム作成者、エントリ先頭でマッチングされる", () => {
-  expect(privateMatchMake(room, [entry01, entry02, entry03])).toEqual([
-    ownerEntry,
-    entry01,
-  ]);
+  expect(privateMatchMake(room, [entry01, entry02, entry03])).toEqual([ownerEntry, entry01]);
 });
 
 test("エントリが1件でも、マッチングされる", () => {

@@ -32,22 +32,14 @@ const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** rematch-rooms テーブル DAO */
 const dynamoRematchRooms = createDynamoRematchRooms(dynamoDB, SERVICE, STAGE);
 /** rematch-entries テーブル DAO */
-const dynamoRematchEntries = createDynamoRematchEntries(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoRematchEntries = createDynamoRematchEntries(dynamoDB, SERVICE, STAGE);
 /** battles テーブル DAO */
 const dynamoBattles = createDynamoBattles(dynamoDB, SERVICE, STAGE);
 /** connections テーブル DAO */
 const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
 
 /** API Gatewayエンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** 通知オブジェクト */
@@ -93,9 +85,7 @@ export const rematchMakePolling = async (
     return invalidRequestBody;
   }
 
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   const room = await dynamoRematchRooms.get(roomID);
   if (!room) {
     await notifier.notifyToClient(connectionId, CLOUD_NOT_REMATCH_MAKE);
@@ -123,9 +113,7 @@ export const rematchMakePolling = async (
   await Promise.all([
     dynamoBattles.put(battle),
     ...connections.map((v) => dynamoConnections.put(v)),
-    ...entries.map(({ roomID, userID }) =>
-      dynamoRematchEntries.delete(roomID, userID),
-    ),
+    ...entries.map(({ roomID, userID }) => dynamoRematchEntries.delete(roomID, userID)),
     dynamoRematchRooms.delete(roomID),
   ]);
   await Promise.all(

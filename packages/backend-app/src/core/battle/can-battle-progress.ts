@@ -1,13 +1,6 @@
 import { z } from "zod";
 
-import {
-  Battle,
-  BattleID,
-  BattleIDSchema,
-  BattlePlayer,
-  FlowID,
-  FlowIDSchema,
-} from "./battle";
+import { Battle, BattleID, BattleIDSchema, BattlePlayer, FlowID, FlowIDSchema } from "./battle";
 import { BattleCommand } from "./battle-command";
 
 /** ポーリング実行者が送信したバトル進行チェックの問い合わせ */

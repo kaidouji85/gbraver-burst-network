@@ -8,8 +8,4 @@ import { Signaling, SignalingSchema } from "./signaling";
 export type ConnectionState = None | RoomHost | Signaling;
 
 /** ConnectionState zodスキーマ */
-export const ConnectionStateSchema = z.union([
-  NoneSchema,
-  RoomHostSchema,
-  SignalingSchema,
-]);
+export const ConnectionStateSchema = z.union([NoneSchema, RoomHostSchema, SignalingSchema]);

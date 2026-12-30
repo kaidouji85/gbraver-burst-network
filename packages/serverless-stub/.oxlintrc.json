@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "plugins": ["eslint", "typescript", "unicorn", "oxc"],
+  "options": {
+    "maxWarnings": 0
+  },
+  "ignorePatterns": ["node_modules/*", "coverage/*", "build/*"]
+}

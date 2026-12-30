@@ -6,4 +6,8 @@ import { SendSDP } from "./send-sdp";
 
 /** WebSocketシグナルサーバーへのリクエスト */
 export type WSSignalRequest =
-  CreateRoom | JoinRoom | SendSDP | SendICECandidate | DeleteSignalingChannel;
+  | CreateRoom
+  | JoinRoom
+  | SendSDP
+  | SendICECandidate
+  | DeleteSignalingChannel;

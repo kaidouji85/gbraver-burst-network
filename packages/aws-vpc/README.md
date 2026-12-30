@@ -26,7 +26,7 @@ vim .env
 npm test
 
 # スナップショット更新
-npx jest -u
+npx vitest run -u
 ```
 
 <a id="deploy-command"></a>

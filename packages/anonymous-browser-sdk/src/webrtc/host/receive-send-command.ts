@@ -33,10 +33,7 @@ export const receiveSendCommand = (
     handler = (event) => {
       const data = parseJSON(event.data);
       const parsedSendCommand = SendCommandSchema.safeParse(data);
-      if (
-        parsedSendCommand.success &&
-        parsedSendCommand.data.flowID === flowID
-      ) {
+      if (parsedSendCommand.success && parsedSendCommand.data.flowID === flowID) {
         resolve(parsedSendCommand.data);
         return;
       }

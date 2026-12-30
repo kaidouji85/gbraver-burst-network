@@ -1,7 +1,4 @@
-import {
-  APIGatewayProxyResultV2,
-  APIGatewayProxyWebsocketEventV2,
-} from "aws-lambda";
+import { APIGatewayProxyResultV2, APIGatewayProxyWebsocketEventV2 } from "aws-lambda";
 
 import { getChannelConnectionIds } from "./core/signaling-channel";
 import { createDynamoDBDocument } from "./dynamo-db/dynamo-db-document";
@@ -19,15 +16,10 @@ const STAGE = process.env.STAGE ?? "";
 /** Websocket API ID */
 const WEBSOCKET_API_ID = process.env.WEBSOCKET_API_ID ?? "";
 /** DynamoDB signaling-channels テーブル名 */
-const DYNAMODB_SIGNALING_CHANNELS_TABLE =
-  process.env.DYNAMODB_SIGNALING_CHANNELS_TABLE ?? "";
+const DYNAMODB_SIGNALING_CHANNELS_TABLE = process.env.DYNAMODB_SIGNALING_CHANNELS_TABLE ?? "";
 
 /** API エンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** WebSocket用メッセージ通知オブジェクト */
@@ -70,9 +62,7 @@ export const sendSDP = async (
 
   const channelConnectionIds = getChannelConnectionIds(signalingChannel);
   const isChannelParticipant = channelConnectionIds.includes(connectionId);
-  const peerConnectionId = channelConnectionIds.find(
-    (id) => id !== connectionId,
-  );
+  const peerConnectionId = channelConnectionIds.find((id) => id !== connectionId);
   if (!isChannelParticipant || !peerConnectionId) {
     await notifier.notifyToClient(connectionId, {
       type: "send-sdp-rejected",

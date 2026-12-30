@@ -1,13 +1,14 @@
 import type { Command } from "gbraver-burst-core";
 
 import type { SignalContainer } from "../abort-controller/signal-container";
-import { parseJSON } from "../json/parse";
 import type { Reject, Resolve } from "../promise/promise";
 import type { AcceptCommand } from "../response/accept-command";
-import { parseAcceptCommand } from "../response/accept-command";
 import type { BattleEnd } from "../response/battle-end";
-import { parseBattleEnd } from "../response/battle-end";
 import type { BattleProgressed } from "../response/battle-progressed";
+
+import { parseJSON } from "../json/parse";
+import { parseAcceptCommand } from "../response/accept-command";
+import { parseBattleEnd } from "../response/battle-end";
 import { parseBattleProgressed } from "../response/battle-progressed";
 import { parseNotReadyBattleProgress } from "../response/not-ready-battle-progress";
 import { wait } from "../wait/wait";

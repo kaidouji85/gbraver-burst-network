@@ -14,8 +14,5 @@ export interface CasualMatch {
    * @param pilotId 選択したパイロットID
    * @returns バトル
    */
-  startCasualMatch(
-    armdozerId: ArmdozerId,
-    pilotId: PilotId,
-  ): Promise<BattleSDK>;
+  startCasualMatch(armdozerId: ArmdozerId, pilotId: PilotId): Promise<BattleSDK>;
 }

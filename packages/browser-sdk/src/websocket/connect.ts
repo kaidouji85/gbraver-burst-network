@@ -7,10 +7,7 @@ import { Reject } from "../promise/promise";
  * @param options オプション
  * @returns WebSocket
  */
-export function connect(
-  url: string,
-  options?: Partial<SignalContainer>,
-): Promise<WebSocket> {
+export function connect(url: string, options?: Partial<SignalContainer>): Promise<WebSocket> {
   const signal = options?.signal;
   if (signal?.aborted) {
     return Promise.reject(signal.reason);

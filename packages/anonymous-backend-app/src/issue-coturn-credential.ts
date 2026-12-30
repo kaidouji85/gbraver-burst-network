@@ -16,15 +16,11 @@ const coturnSharedSecretPromise = getSecret(COTURN_SHARED_SECRET);
  * coturn用のクレデンシャルを発行する
  * @returns レスポンス
  */
-export const issueCoturnCredential =
-  async (): Promise<APIGatewayProxyResultV2> => {
-    const coturnSharedSecret = String(await coturnSharedSecretPromise);
-    const expiresAt =
-      Math.floor(Date.now() / 1000) + COTURN_CREDENTIAL_TTL_SECONDS;
-    const username = `${expiresAt}:webrtc-user`;
-    const password = createHmac("sha1", coturnSharedSecret)
-      .update(username)
-      .digest("base64");
+export const issueCoturnCredential = async (): Promise<APIGatewayProxyResultV2> => {
+  const coturnSharedSecret = String(await coturnSharedSecretPromise);
+  const expiresAt = Math.floor(Date.now() / 1000) + COTURN_CREDENTIAL_TTL_SECONDS;
+  const username = `${expiresAt}:webrtc-user`;
+  const password = createHmac("sha1", coturnSharedSecret).update(username).digest("base64");
 
-    return createIssueCoturnCredentialSuccessResponse(username, password);
-  };
+  return createIssueCoturnCredentialSuccessResponse(username, password);
+};

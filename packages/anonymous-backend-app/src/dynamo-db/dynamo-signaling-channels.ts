@@ -1,9 +1,6 @@
 import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 
-import {
-  SignalingChannel,
-  SignalingChannelSchema,
-} from "../core/signaling-channel";
+import { SignalingChannel, SignalingChannelSchema } from "../core/signaling-channel";
 import { isConditionalCheckFailedException } from "./is-conditional-check-failed-exception";
 
 /**
@@ -96,9 +93,7 @@ export class DynamoSignalingChannels {
    * @param signalingID シグナリングID
    * @returns 削除対象が存在した場合は削除されたアイテム、存在しない場合はnull
    */
-  async forceDelete(
-    signalingID: string,
-  ): Promise<DynamoSignalingChannel | null> {
+  async forceDelete(signalingID: string): Promise<DynamoSignalingChannel | null> {
     const result = await this.#dynamoDB.delete({
       TableName: this.#tableName,
       Key: { signalingID },

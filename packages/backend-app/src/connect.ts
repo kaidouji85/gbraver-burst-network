@@ -16,11 +16,7 @@ const STAGE = process.env.STAGE ?? "";
 const WEBSOCKET_API_ID = process.env.WEBSOCKET_API_ID ?? "";
 
 /** API Gateway エンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 
@@ -34,22 +30,14 @@ const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
  * @param event イベント
  * @returns レスポンス
  */
-export async function connect(
-  event: WebsocketAPIEvent,
-): Promise<WebsocketAPIResponse> {
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+export async function connect(event: WebsocketAPIEvent): Promise<WebsocketAPIResponse> {
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   const currentConnectionId = event.requestContext.connectionId;
-  const connectionIds = await dynamoConnections.queryConnectionIdsByUserID(
-    user.userID,
-  );
+  const connectionIds = await dynamoConnections.queryConnectionIdsByUserID(user.userID);
   // GSIの結果整合性およびConnectionID再利用などで、
   // 既存コネクションテーブルに同一ユーザIDの別コネクションが存在した場合に備えて、
   // filterで現在のコネクションIDを除外している
-  const oldConnectionIds = connectionIds.filter(
-    (id) => id !== currentConnectionId,
-  );
+  const oldConnectionIds = connectionIds.filter((id) => id !== currentConnectionId);
   // ここでは旧接続の切断のみ行い、終了処理と通知は$disconnectで行う
   const deletedOldConnectionResults = await Promise.allSettled(
     oldConnectionIds.map((oldConnectionId) =>
@@ -58,9 +46,7 @@ export async function connect(
   );
   deletedOldConnectionResults
     .filter((result) => result.status === "rejected")
-    .forEach((result) =>
-      console.error("Failed to delete old connection:", result.reason),
-    );
+    .forEach((result) => console.error("Failed to delete old connection:", result.reason));
 
   await dynamoConnections.put({
     connectionId: currentConnectionId,

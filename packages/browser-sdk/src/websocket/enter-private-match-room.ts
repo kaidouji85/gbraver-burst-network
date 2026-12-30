@@ -1,6 +1,7 @@
 import { ArmdozerId, PilotId } from "gbraver-burst-core";
 
 import type { SignalContainer } from "../abort-controller/signal-container";
+
 import { PrivateMatchRoomID } from "../browser-sdk/private-match/private-match";
 import { parseJSON } from "../json/parse";
 import { Resolve } from "../promise/promise";
@@ -41,10 +42,7 @@ export function enterPrivateMatchRoom(
   });
   return waitUntil(
     websocket,
-    (
-      e: MessageEvent,
-      resolve: Resolve<BattleStart | RejectPrivateMatchEntry>,
-    ) => {
+    (e: MessageEvent, resolve: Resolve<BattleStart | RejectPrivateMatchEntry>) => {
       const data = parseJSON(e.data);
 
       const battleStart = parseBattleStart(data);

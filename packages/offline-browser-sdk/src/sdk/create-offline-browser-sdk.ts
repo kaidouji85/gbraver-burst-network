@@ -12,6 +12,5 @@ export type OfflineBrowserSDKOptions = {
  * @param options オプション
  * @returns オフライン用ブラウザSDK
  */
-export const createOfflineBrowserSDK = (
-  options: OfflineBrowserSDKOptions,
-): OfflineBrowserSDK => new OfflineBrowserSDKImpl(options);
+export const createOfflineBrowserSDK = (options: OfflineBrowserSDKOptions): OfflineBrowserSDK =>
+  new OfflineBrowserSDKImpl(options);

@@ -21,9 +21,7 @@ export const processMatchmaking = (options: {
 }) => {
   const { connectionStates, battles, io } = options;
 
-  const entries = connectionStates
-    .toArray()
-    .filter((state) => state.type === "MatchMaking");
+  const entries = connectionStates.toArray().filter((state) => state.type === "MatchMaking");
   const matched = matchMake(entries);
   matched.forEach((pair) => {
     const battleId = uuidv4();

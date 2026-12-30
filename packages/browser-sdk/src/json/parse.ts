@@ -5,9 +5,8 @@
  * @param origin パース元
  * @returns パース結果
  */
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable-next-line typescript/no-explicit-any */
 export function parseJSON(origin: any): any {
-  /* eslint-enable */
   try {
     return JSON.parse(origin);
   } catch {

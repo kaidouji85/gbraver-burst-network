@@ -1,10 +1,4 @@
-import {
-  ArmdozerId,
-  Armdozers,
-  PilotId,
-  Pilots,
-  Player,
-} from "gbraver-burst-core";
+import { ArmdozerId, Armdozers, PilotId, Pilots, Player } from "gbraver-burst-core";
 import { v4 as uuidv4 } from "uuid";
 
 /**
@@ -14,12 +8,8 @@ import { v4 as uuidv4 } from "uuid";
  * @param options.pilotId パイロットID
  * @returns 生成されたプレイヤー情報
  */
-export function createPlayer(options: {
-  armdozerId: ArmdozerId;
-  pilotId: PilotId;
-}): Player {
-  const armdozer =
-    Armdozers.find((a) => a.id === options.armdozerId) ?? Armdozers[0];
+export function createPlayer(options: { armdozerId: ArmdozerId; pilotId: PilotId }): Player {
+  const armdozer = Armdozers.find((a) => a.id === options.armdozerId) ?? Armdozers[0];
   const pilot = Pilots.find((p) => p.id === options.pilotId) ?? Pilots[0];
   return {
     playerId: uuidv4(),

@@ -36,10 +36,7 @@ export const progressBattle = (options: {
   }
 
   const { stateHistory } = battle;
-  const players: [Player, Player] = [
-    battleStates[0].player,
-    battleStates[1].player,
-  ];
+  const players: [Player, Player] = [battleStates[0].player, battleStates[1].player];
   const core = restoreGBraverBurst({ players, stateHistory });
   const commands = Array.from(battle.commands.values());
   if (commands.length !== 2) {

@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  RTCIceCandidateInit,
-  RTCIceCandidateInitSchema,
-} from "../../core/webrtc";
+import { RTCIceCandidateInit, RTCIceCandidateInitSchema } from "../../core/webrtc";
 
 /** ICE candidateを送信する */
 export type SendICECandidate = {

@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  RTCSessionDescriptionInit,
-  RTCSessionDescriptionInitSchema,
-} from "../../core/webrtc";
+import { RTCSessionDescriptionInit, RTCSessionDescriptionInitSchema } from "../../core/webrtc";
 
 /** SDPを送信する */
 export type SendSDP = {

@@ -1,9 +1,4 @@
-import {
-  ArmdozerId,
-  Command,
-  CommandSchema,
-  PilotId,
-} from "gbraver-burst-core";
+import { ArmdozerId, Command, CommandSchema, PilotId } from "gbraver-burst-core";
 import { z } from "zod";
 
 /** Pong */
@@ -78,9 +73,6 @@ export type GuestMessage = Pong | SendPlayer | SendCommand | EnterRematchRoom;
  * @param dataChannel データチャンネル
  * @param message メッセージ内容
  */
-export const sendGuestMessage = (
-  dataChannel: RTCDataChannel,
-  message: GuestMessage,
-): void => {
+export const sendGuestMessage = (dataChannel: RTCDataChannel, message: GuestMessage): void => {
   dataChannel.send(JSON.stringify(message));
 };

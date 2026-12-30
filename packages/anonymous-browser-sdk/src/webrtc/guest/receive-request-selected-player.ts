@@ -1,9 +1,6 @@
 import { SignalContainer } from "../../abort-controller/signal-container";
 import { parseJSON } from "../../json/parse";
-import {
-  RequestSelectedPlayer,
-  RequestSelectedPlayerSchema,
-} from "../host/host-message";
+import { RequestSelectedPlayer, RequestSelectedPlayerSchema } from "../host/host-message";
 
 /**
  * ホストから「RequestSelectedPlayer」メッセージを待ち受ける
@@ -33,8 +30,7 @@ export const receiveRequestSelectedPlayer = (
 
     handler = (event) => {
       const data = parseJSON(event.data);
-      const parsedRequestSelectedPlayer =
-        RequestSelectedPlayerSchema.safeParse(data);
+      const parsedRequestSelectedPlayer = RequestSelectedPlayerSchema.safeParse(data);
       if (parsedRequestSelectedPlayer.success) {
         resolve(parsedRequestSelectedPlayer.data);
         return;

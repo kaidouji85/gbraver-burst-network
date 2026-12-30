@@ -22,10 +22,7 @@ export class Notifier {
    * @param data 送信するデータ
    * @returns メッセージ送信が完了したら発火するPromise
    */
-  async notifyToClient(
-    connectionID: string,
-    data: WebsocketResponse,
-  ): Promise<void> {
+  async notifyToClient(connectionID: string, data: WebsocketResponse): Promise<void> {
     const sendData = new TextEncoder().encode(JSON.stringify(data));
     await this.#api.postToConnection({
       ConnectionId: connectionID,

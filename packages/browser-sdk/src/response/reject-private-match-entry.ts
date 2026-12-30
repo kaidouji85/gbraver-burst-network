@@ -16,9 +16,7 @@ export const RejectPrivateMatchEntrySchema = z.object({
  * @param data パース元となるオブジェクト
  * @returns パース結果
  */
-export function parseRejectPrivateMatchEntry(
-  origin: unknown,
-): RejectPrivateMatchEntry | null {
+export function parseRejectPrivateMatchEntry(origin: unknown): RejectPrivateMatchEntry | null {
   const result = RejectPrivateMatchEntrySchema.safeParse(origin);
   return result.success ? result.data : null;
 }

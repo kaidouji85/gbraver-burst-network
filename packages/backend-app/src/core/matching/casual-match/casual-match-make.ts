@@ -21,9 +21,7 @@ type Result<X extends CasualMatchEntry> = {
  * @param entries 全エントリ
  * @returns マッチメイク結果
  */
-export function casualMatchMake<X extends CasualMatchEntry>(
-  entries: X[],
-): CasualMatching<X>[] {
+export function casualMatchMake<X extends CasualMatchEntry>(entries: X[]): CasualMatching<X>[] {
   if (entries.length <= 1) {
     return [];
   }

@@ -1,4 +1,5 @@
 import type { EnterCasualMatch } from "../../../src/request/enter-casual-match";
+
 import { parseEnterCasualMatch } from "../../../src/request/enter-casual-match";
 
 /** 有効なカジュアルマッチエントリのリクエストボディ */

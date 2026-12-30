@@ -21,10 +21,7 @@ type MatchStartResponse = {
 export function startCasualMatch<X extends CasualMatchEntry>(
   matching: CasualMatching<X>,
 ): MatchStartResponse {
-  const battle = createBattle([
-    createBattlePlayer(matching[0]),
-    createBattlePlayer(matching[1]),
-  ]);
+  const battle = createBattle([createBattlePlayer(matching[0]), createBattlePlayer(matching[1])]);
   const connections: Connection[] = matching.map((v) => ({
     connectionId: v.connectionId,
     userID: v.userID,

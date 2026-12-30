@@ -1,9 +1,6 @@
 import { SignalContainer } from "../abort-controller/signal-container";
 import { parseJSON } from "../json/parse";
-import {
-  JoinRoomAccepted,
-  JoinRoomAcceptedSchema,
-} from "./response/join-room-accepted";
+import { JoinRoomAccepted, JoinRoomAcceptedSchema } from "./response/join-room-accepted";
 import { JoinRoomRejectedSchema } from "./response/join-room-rejected";
 import { sendToWSSignal } from "./send-to-ws-signal";
 
@@ -37,15 +34,13 @@ export const joinRoom = (
 
     handler = (event) => {
       const parsedData = parseJSON(event.data);
-      const parsedJoinRoomAccepted =
-        JoinRoomAcceptedSchema.safeParse(parsedData);
+      const parsedJoinRoomAccepted = JoinRoomAcceptedSchema.safeParse(parsedData);
       if (parsedJoinRoomAccepted.success) {
         resolve(parsedJoinRoomAccepted.data);
         return;
       }
 
-      const parsedJoinRoomRejected =
-        JoinRoomRejectedSchema.safeParse(parsedData);
+      const parsedJoinRoomRejected = JoinRoomRejectedSchema.safeParse(parsedData);
       if (parsedJoinRoomRejected.success) {
         resolve(null);
         return;

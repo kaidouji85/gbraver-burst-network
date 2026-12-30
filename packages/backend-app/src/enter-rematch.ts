@@ -28,18 +28,10 @@ const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /* rematch-rooms テーブル DAO */
 const dynamoRematchRooms = createDynamoRematchRooms(dynamoDB, SERVICE, STAGE);
 /** rematch-entries テーブル DAO */
-const dynamoRematchEntries = createDynamoRematchEntries(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoRematchEntries = createDynamoRematchEntries(dynamoDB, SERVICE, STAGE);
 
 /** API Gatewayエンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** 通知オブジェクト */
@@ -68,9 +60,7 @@ const rejectRematchEntryResponse: WebsocketAPIResponse = {
  * @param event イベント
  * @returns レスポンス
  */
-export const enterRematch = async (
-  event: WebsocketAPIEvent,
-): Promise<WebsocketAPIResponse> => {
+export const enterRematch = async (event: WebsocketAPIEvent): Promise<WebsocketAPIResponse> => {
   const { connectionId } = event.requestContext;
   const body = parseJSON(event.body);
   const data = EnterRematchSchema.safeParse(body);
@@ -91,9 +81,7 @@ export const enterRematch = async (
     return rejectRematchEntryResponse;
   }
 
-  const user = extractUserFromWebSocketAuthorizer(
-    event.requestContext.authorizer,
-  );
+  const user = extractUserFromWebSocketAuthorizer(event.requestContext.authorizer);
   if (!canEntryRematchRoom({ room, user })) {
     await notifier.notifyToClient(connectionId, REJECT_REMATCH_ENTRY);
     return rejectRematchEntryResponse;

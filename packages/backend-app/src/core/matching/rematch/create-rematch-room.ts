@@ -11,9 +11,7 @@ export const REMATCH_ROOM_TTL_SECONDS = 60 * 10;
  * @param battle バトル
  * @returns 再戦ルーム
  */
-export const createRematchRoom = <X extends BattlePlayer>(
-  battle: Battle<X>,
-): RematchRoom => {
+export const createRematchRoom = <X extends BattlePlayer>(battle: Battle<X>): RematchRoom => {
   const roomID = nanoid();
   const hostUserID = battle.players[0].userID;
   const hostUserConnectionId = battle.players[0].connectionId;

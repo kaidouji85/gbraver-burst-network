@@ -1,4 +1,5 @@
 import type { SuddenlyBattleEnd } from "../../../src/response/suddenly-battle-end";
+
 import { parseSuddenlyBattleEnd } from "../../../src/response/suddenly-battle-end";
 
 const data: SuddenlyBattleEnd = {

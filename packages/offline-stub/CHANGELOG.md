@@ -1,5 +1,35 @@
 # @gbraver-burst-network/offline-stub
 
+## 4.1.0
+
+### Minor Changes
+
+- Gブレイバーバーストコアをアップデートした
+
+### Patch Changes
+
+- Updated dependencies
+  - @gbraver-burst-network/offline-browser-sdk@4.1.0
+
+## 4.0.0
+
+### Major Changes
+
+- typescript7にアップグレード
+
+### Patch Changes
+
+- Updated dependencies
+  - @gbraver-burst-network/offline-browser-sdk@4.0.0
+
+## 3.1.1
+
+### Patch Changes
+
+- 依存ライブラリをアップデート
+- Updated dependencies
+  - @gbraver-burst-network/offline-browser-sdk@3.1.1
+
 ## 3.1.0
 
 ### Minor Changes

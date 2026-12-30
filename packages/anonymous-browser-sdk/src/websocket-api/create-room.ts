@@ -34,16 +34,14 @@ export const createRoom = (
     handler = (event) => {
       const parsedData = parseJSON(event.data);
 
-      const parsedRoomCreationSuccessSchema =
-        RoomCreationSuccessSchema.safeParse(parsedData);
+      const parsedRoomCreationSuccessSchema = RoomCreationSuccessSchema.safeParse(parsedData);
       if (parsedRoomCreationSuccessSchema.success) {
         const roomCreationSuccess = parsedRoomCreationSuccessSchema.data;
         resolve(roomCreationSuccess.roomID);
         return;
       }
 
-      const parsedRoomCreationFailure =
-        RoomCreationFailureSchema.safeParse(parsedData);
+      const parsedRoomCreationFailure = RoomCreationFailureSchema.safeParse(parsedData);
       if (parsedRoomCreationFailure.success) {
         resolve(null);
         return;

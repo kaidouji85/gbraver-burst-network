@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  ICECandidateError,
-  ICECandidateErrorSchema,
-} from "./ice-candidate-error";
+import { ICECandidateError, ICECandidateErrorSchema } from "./ice-candidate-error";
 import {
   SelectedIceCandidateSummary,
   SelectedIceCandidateSummarySchema,

@@ -2,7 +2,5 @@ import { createPrivateMatchRoomExpiresAt } from "../../../../../src/core/matchin
 
 test("現在時刻の12時間後をUNIX時間で返す", () => {
   const currentTimeMs = 1775309385;
-  expect(createPrivateMatchRoomExpiresAt(currentTimeMs)).toBe(
-    currentTimeMs + 60 * 60 * 12,
-  );
+  expect(createPrivateMatchRoomExpiresAt(currentTimeMs)).toBe(currentTimeMs + 60 * 60 * 12);
 });

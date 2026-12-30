@@ -1,4 +1,5 @@
 import type { BattleProgressPolling } from "../../../src/request/battle-progress-polling";
+
 import { parseBattleProgressPolling } from "../../../src/request/battle-progress-polling";
 
 /** 有効なバトル進行ポーリング */

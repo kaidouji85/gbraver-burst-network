@@ -1,4 +1,5 @@
 import type { Pong } from "../../../src/response/pong";
+
 import { parsePong } from "../../../src/response/pong";
 
 const origin: Pong = {

@@ -8,8 +8,7 @@ export const getSelectedIceCandidateSummary = async (
 ): Promise<string | null> => {
   const stats = await connection.getStats();
   const candidatePair = Array.from(stats.values()).find(
-    (r) =>
-      r.type === "candidate-pair" && r.state === "succeeded" && r.nominated,
+    (r) => r.type === "candidate-pair" && r.state === "succeeded" && r.nominated,
   );
   if (!candidatePair) {
     return null;
@@ -23,7 +22,5 @@ export const getSelectedIceCandidateSummary = async (
   const candidateType = local.candidateType ?? "no-candidate-type";
   const protocol = local.protocol ?? "no-protocol";
   const relayProtocol = local.relayProtocol ?? null;
-  return [candidateType, protocol, relayProtocol]
-    .filter((v) => v !== null)
-    .join(" ");
+  return [candidateType, protocol, relayProtocol].filter((v) => v !== null).join(" ");
 };

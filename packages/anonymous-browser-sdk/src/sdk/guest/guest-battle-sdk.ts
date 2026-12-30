@@ -1,28 +1,12 @@
-import {
-  ArmdozerId,
-  Command,
-  GameState,
-  PilotId,
-  Player,
-} from "gbraver-burst-core";
-import {
-  Observable,
-  ReplaySubject,
-  Subject,
-  Subscription,
-  take,
-  takeUntil,
-} from "rxjs";
+import { ArmdozerId, Command, GameState, PilotId, Player } from "gbraver-burst-core";
+import { Observable, ReplaySubject, Subject, Subscription, take, takeUntil } from "rxjs";
 
 import { SignalContainer } from "../../abort-controller/signal-container";
 import { sendGuestMessage } from "../../webrtc/guest/guest-message";
 import { receiveBattleStart } from "../../webrtc/guest/receive-battle-start";
 import { receiveBattleUpdate } from "../../webrtc/guest/receive-battle-update";
 import { notifyIceConnectionDisconnected } from "../../webrtc/notify-ice-connection-disconnected";
-import {
-  AnonymousBattleSDK,
-  AnonymousRematchRoom,
-} from "../anonymous-battle-sdk";
+import { AnonymousBattleSDK, AnonymousRematchRoom } from "../anonymous-battle-sdk";
 
 /** ゲスト側バトルSDK */
 export class GuestBattleSDK implements AnonymousBattleSDK {
@@ -138,8 +122,9 @@ class GuestRematchRoom implements AnonymousRematchRoom {
   /** アボートシグナル */
   readonly #signal: AbortSignal;
   /** iceConnectionがdisconnected状態になったことを通知する */
-  readonly #iceConnectionDisconnectedNotifier: ReplaySubject<unknown> =
-    new ReplaySubject<unknown>(1);
+  readonly #iceConnectionDisconnectedNotifier: ReplaySubject<unknown> = new ReplaySubject<unknown>(
+    1,
+  );
   readonly #unsubscribe: Subscription;
 
   /**
@@ -161,9 +146,9 @@ class GuestRematchRoom implements AnonymousRematchRoom {
     this.#connection = options.connection;
     this.#dataChannel = options.dataChannel;
     this.#signal = options.signal;
-    this.#unsubscribe = notifyIceConnectionDisconnected(
-      this.#connection,
-    ).subscribe(this.#iceConnectionDisconnectedNotifier);
+    this.#unsubscribe = notifyIceConnectionDisconnected(this.#connection).subscribe(
+      this.#iceConnectionDisconnectedNotifier,
+    );
   }
 
   /** @override */

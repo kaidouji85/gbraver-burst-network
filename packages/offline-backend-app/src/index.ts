@@ -1,16 +1,12 @@
-import { createServer } from "node:http";
-
 import cors from "cors";
 import * as dotenv from "dotenv";
 import express from "express";
+import { createServer } from "node:http";
 import PQueue from "p-queue";
 import { Server } from "socket.io";
 
 import { cleanupBattleOnDisconnect } from "./cleanup-battle-on-disconnect";
-import {
-  BattlesContainer,
-  InMemoryBattles,
-} from "./containers/battles-conctainer";
+import { BattlesContainer, InMemoryBattles } from "./containers/battles-conctainer";
 import {
   ConnectionStatesContainer,
   InMemoryConnectionStates,
@@ -30,8 +26,7 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN || "http://localhost:8080";
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
 /** コネクションステート管理 */
-const connectionStates: ConnectionStatesContainer =
-  new InMemoryConnectionStates();
+const connectionStates: ConnectionStatesContainer = new InMemoryConnectionStates();
 
 /** バトル情報管理 */
 const battles: BattlesContainer = new InMemoryBattles();

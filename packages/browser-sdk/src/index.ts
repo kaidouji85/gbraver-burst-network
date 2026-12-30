@@ -9,14 +9,6 @@ export {
   PrivateMatchRoomEnter,
   PrivateMatchRoomID,
 } from "./browser-sdk/private-match/private-match";
-export {
-  LoggedInUserDelete,
-  UserMailGet,
-  UserNameGet,
-  UserPictureGet,
-} from "./browser-sdk/user";
-export {
-  WebsocketDisconnect,
-  WebsocketErrorNotifier,
-} from "./browser-sdk/websocket";
+export { LoggedInUserDelete, UserMailGet, UserNameGet, UserPictureGet } from "./browser-sdk/user";
+export { WebsocketDisconnect, WebsocketErrorNotifier } from "./browser-sdk/websocket";
 export { initializeBrowserSDK } from "./initialize-browser-sdk";

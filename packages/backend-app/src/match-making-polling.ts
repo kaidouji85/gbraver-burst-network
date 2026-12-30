@@ -18,20 +18,12 @@ const AWS_REGION = process.env.AWS_REGION ?? "";
 const SERVICE = process.env.SERVICE ?? "";
 const STAGE = process.env.STAGE ?? "";
 const WEBSOCKET_API_ID = process.env.WEBSOCKET_API_ID ?? "";
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 const notifier = new Notifier(apiGateway);
 const dynamoDB = createDynamoDBDocument(AWS_REGION);
 const dynamoConnections = createDynamoConnections(dynamoDB, SERVICE, STAGE);
-const dynamoCasualMatchEntries = createDynamoCasualMatchEntries(
-  dynamoDB,
-  SERVICE,
-  STAGE,
-);
+const dynamoCasualMatchEntries = createDynamoCasualMatchEntries(dynamoDB, SERVICE, STAGE);
 const casualMatchEntryScanLimit = 100;
 const dynamoBattles = createDynamoBattles(dynamoDB, SERVICE, STAGE);
 const intervalInMillisecond = 3000;
@@ -59,9 +51,7 @@ async function createHeathCheckFile(): Promise<void> {
  * @returns 処理完了後に発火するPromise
  */
 async function matchMakingPolling(): Promise<void> {
-  const entries = await dynamoCasualMatchEntries.scan(
-    casualMatchEntryScanLimit,
-  );
+  const entries = await dynamoCasualMatchEntries.scan(casualMatchEntryScanLimit);
   const matchingList = casualMatchMake(entries);
   const startBattles = matchingList.map(async (matching): Promise<void> => {
     const { battle, connections } = startCasualMatch(matching);

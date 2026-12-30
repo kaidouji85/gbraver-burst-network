@@ -1,4 +1,5 @@
 import type { NotReadyBattleProgress } from "../../../src/response/not-ready-battle-progress";
+
 import { parseNotReadyBattleProgress } from "../../../src/response/not-ready-battle-progress";
 
 const data: NotReadyBattleProgress = {

@@ -1,10 +1,4 @@
-import {
-  ArmdozerId,
-  Command,
-  GameState,
-  PilotId,
-  Player,
-} from "gbraver-burst-core";
+import { ArmdozerId, Command, GameState, PilotId, Player } from "gbraver-burst-core";
 import { Observable } from "rxjs";
 
 /**

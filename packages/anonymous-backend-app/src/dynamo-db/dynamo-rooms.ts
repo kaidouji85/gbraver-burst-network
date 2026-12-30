@@ -37,10 +37,7 @@ export class DynamoRooms {
    * @param options.hostConnectionId ホストのコネクションID
    * @return ルーム情報の保存に成功した場合はtrue、同じルームIDが存在する場合はfalse
    */
-  async put(options: {
-    roomID: string;
-    hostConnectionId: string;
-  }): Promise<boolean> {
+  async put(options: { roomID: string; hostConnectionId: string }): Promise<boolean> {
     try {
       const { roomID, hostConnectionId } = options;
       const room: DynamoRoom = {
@@ -70,9 +67,7 @@ export class DynamoRooms {
    * @param roomID ルームID
    * @return 更新に成功した場合は更新後のルーム情報、更新できなかった場合はnull
    */
-  async updateToAwaitingSignalingChannelCreated(
-    roomID: string,
-  ): Promise<DynamoRoom | null> {
+  async updateToAwaitingSignalingChannelCreated(roomID: string): Promise<DynamoRoom | null> {
     try {
       const result = await this.#dynamoDB.update({
         TableName: this.#tableName,
@@ -85,8 +80,7 @@ export class DynamoRooms {
           ":state": "awaiting-signaling-channel-created",
           ":expectedState": "awaiting-guest-join",
         },
-        ConditionExpression:
-          "attribute_exists(roomID) AND #state = :expectedState",
+        ConditionExpression: "attribute_exists(roomID) AND #state = :expectedState",
         ReturnValues: "ALL_NEW",
       });
       return DynamoRoomSchema.parse(result.Attributes);

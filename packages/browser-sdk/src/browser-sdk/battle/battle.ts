@@ -1,10 +1,5 @@
-import type {
-  ArmdozerId,
-  Command,
-  GameState,
-  PilotId,
-  Player,
-} from "gbraver-burst-core";
+import type { ArmdozerId, Command, GameState, PilotId, Player } from "gbraver-burst-core";
+
 import { Observable } from "rxjs";
 
 /**
@@ -50,10 +45,7 @@ export interface RematchRoom {
    * @param options.pilotId 選択したパイロットのID  
    * @returns 正立した場合は新しいBattleSDKインスタンスを返す
    */
-  requestRematch(options: {
-    armdozerId: ArmdozerId;
-    pilotId: PilotId;
-  }): Promise<BattleSDK>;
+  requestRematch(options: { armdozerId: ArmdozerId; pilotId: PilotId }): Promise<BattleSDK>;
 
   /**
    * 対戦相手が再戦をキャンセルしたことを通知するストリーム

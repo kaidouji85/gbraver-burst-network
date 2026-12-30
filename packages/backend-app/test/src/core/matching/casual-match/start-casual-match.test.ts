@@ -1,11 +1,14 @@
 import { ArmdozerIds, PilotIds } from "gbraver-burst-core";
-import { v4 as uuidv4 } from "uuid";
 
 import { CasualMatchEntry } from "../../../../../src/core/matching/casual-match/casual-match-entry";
 import { startCasualMatch } from "../../../../../src/core/matching/casual-match/start-casual-match";
 import { mockUniqUUID } from "../../../../mock-unique-uuid";
 
-jest.mock("uuid");
+const { uuidv4 } = vi.hoisted(() => ({
+  uuidv4: vi.fn<() => string>(),
+}));
+
+vi.mock(import("uuid"), () => ({ v4: uuidv4 }));
 
 /** カジュアルマッチ参加プレイヤー1 */
 const entry01: CasualMatchEntry = {
@@ -24,11 +27,11 @@ const entry02: CasualMatchEntry = {
 };
 
 beforeEach(() => {
-  (uuidv4 as jest.Mock).mockImplementation(mockUniqUUID());
+  uuidv4.mockImplementation(mockUniqUUID());
 });
 
 afterEach(() => {
-  (uuidv4 as jest.Mock).mockReset();
+  uuidv4.mockReset();
 });
 
 test("カジュアルマッチを正しく開始できる", () => {

@@ -1,45 +1,39 @@
 {
   "name": "@gbraver-burst-network/offline-backend-app",
+  "version": "4.1.0",
+  "private": true,
   "description": "gbraver burst offline backend app",
-  "version": "3.1.0",
+  "license": "MIT",
   "author": "Y.Takeuchi",
+  "main": "index.js",
+  "scripts": {
+    "code-format": "oxfmt --write .",
+    "code-format-check": "oxfmt --check .",
+    "coverage": "vitest run --coverage",
+    "dependency-check": "depcruise src",
+    "lint": "oxlint .",
+    "lint-fix": "oxlint --fix .",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit"
+  },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "gbraver-burst-core": "^1.45.0",
+    "gbraver-burst-core": "^3.0.0",
     "p-queue": "^10.0.0",
     "socket.io": "^4.8.4",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/cors": "^2.8.19",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.11",
-    "babel-jest": "^30.5.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "dependency-cruiser": "^18.9.1",
-    "eslint": "^10.16.0",
-    "eslint-plugin-jest": "^29.17.4",
-    "eslint-plugin-simple-import-sort": "^14.0.0",
-    "jest": "^30.5.2",
-    "prettier": "3.10.2",
-    "ts-jest": "^29.4.15",
-    "ts-node": "^10.9.2"
-  },
-  "license": "MIT",
-  "main": "index.js",
-  "private": true,
-  "scripts": {
-    "code-format": "prettier . --write",
-    "code-format-check": "prettier . --check",
-    "coverage": "jest --coverage",
-    "dependency-check": "depcruise src",
-    "lint": "eslint .",
-    "lint-fix": "eslint --fix .",
-    "start": "ts-node src/index.ts",
-    "test": "jest",
-    "type-check": "tsc --noEmit"
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,4 +1,5 @@
 import type { EnteredCasualMatch } from "../../../src/response/entered-casual-match";
+
 import { parseEnteredCasualMatch } from "../../../src/response/entered-casual-match";
 
 const data: EnteredCasualMatch = {

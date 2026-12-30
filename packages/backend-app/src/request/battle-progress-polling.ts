@@ -11,10 +11,9 @@ export type BattleProgressPolling = CanBattleProgressQueryFromPoller & {
 };
 
 /** バトル進行ポーリング zodスキーマ */
-export const BattleProgressPollingSchema =
-  CanBattleProgressQueryFromPollerSchema.extend({
-    action: z.literal("battle-progress-polling"),
-  });
+export const BattleProgressPollingSchema = CanBattleProgressQueryFromPollerSchema.extend({
+  action: z.literal("battle-progress-polling"),
+});
 
 /**
  * 任意オブジェクトをBattleProgressPollingにパースする
@@ -22,9 +21,7 @@ export const BattleProgressPollingSchema =
  * @param origin パース元
  * @returns パース結果
  */
-export function parseBattleProgressPolling(
-  origin: unknown,
-): BattleProgressPolling | null {
+export function parseBattleProgressPolling(origin: unknown): BattleProgressPolling | null {
   const result = BattleProgressPollingSchema.safeParse(origin);
   return result.success ? result.data : null;
 }

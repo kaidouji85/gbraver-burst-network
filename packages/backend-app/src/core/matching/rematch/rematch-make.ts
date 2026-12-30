@@ -12,10 +12,7 @@ export type Rematching = [BattleEntry, BattleEntry];
  * @param entries エントリ
  * @returns マッチメイク結果
  */
-export function rematchMake(
-  room: RematchRoom,
-  entries: RematchEntry[],
-): Rematching | null {
+export function rematchMake(room: RematchRoom, entries: RematchEntry[]): Rematching | null {
   if (entries.length < 2) {
     return null;
   }

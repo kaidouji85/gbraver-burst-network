@@ -39,9 +39,7 @@ export class DynamoPrivateMatchRooms {
    * @param roomID ルームID
    * @returns 取得結果、存在しない場合はnull
    */
-  async get(
-    roomID: PrivateMatchRoomID,
-  ): Promise<DynamoPrivateMatchRoom | null> {
+  async get(roomID: PrivateMatchRoomID): Promise<DynamoPrivateMatchRoom | null> {
     const result = await this.#dynamoDB.get({
       TableName: this.#tableName,
       Key: { roomID },

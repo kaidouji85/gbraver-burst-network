@@ -18,10 +18,7 @@ export type RematchResponse = {
  * @returns 再戦開始情報
  */
 export const startRematch = (matching: Rematching) => {
-  const battle = createBattle([
-    createBattlePlayer(matching[0]),
-    createBattlePlayer(matching[1]),
-  ]);
+  const battle = createBattle([createBattlePlayer(matching[0]), createBattlePlayer(matching[1])]);
   const connections: Connection[] = matching.map((v) => ({
     connectionId: v.connectionId,
     userID: v.userID,

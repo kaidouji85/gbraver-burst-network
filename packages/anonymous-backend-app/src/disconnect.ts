@@ -1,7 +1,4 @@
-import {
-  APIGatewayProxyResultV2,
-  APIGatewayProxyWebsocketEventV2,
-} from "aws-lambda";
+import { APIGatewayProxyResultV2, APIGatewayProxyWebsocketEventV2 } from "aws-lambda";
 
 import { Signaling } from "./core/connection/signaling";
 import { getChannelConnectionIds } from "./core/signaling-channel";
@@ -24,15 +21,10 @@ const DYNAMODB_CONNECTIONS_TABLE = process.env.DYNAMODB_CONNECTIONS_TABLE ?? "";
 /** DynamoDB rooms テーブル名 */
 const DYNAMODB_ROOMS_TABLE = process.env.DYNAMODB_ROOMS_TABLE ?? "";
 /** DynamoDB signaling-channels テーブル名 */
-const DYNAMODB_SIGNALING_CHANNELS_TABLE =
-  process.env.DYNAMODB_SIGNALING_CHANNELS_TABLE ?? "";
+const DYNAMODB_SIGNALING_CHANNELS_TABLE = process.env.DYNAMODB_SIGNALING_CHANNELS_TABLE ?? "";
 
 /** API エンドポイント */
-const apiGatewayEndpoint = createAPIGatewayEndpoint(
-  WEBSOCKET_API_ID,
-  AWS_REGION,
-  STAGE,
-);
+const apiGatewayEndpoint = createAPIGatewayEndpoint(WEBSOCKET_API_ID, AWS_REGION, STAGE);
 /** API Gateway Management API */
 const apiGateway = createApiGatewayManagementApi(apiGatewayEndpoint);
 /** WebSocket用メッセージ通知オブジェクト */
@@ -41,10 +33,7 @@ const notifier = new Notifier(apiGateway);
 /** DynamoDB ドキュメントクライアント */
 const dynamoDB = createDynamoDBDocument(AWS_REGION);
 /** DynamoDB DAO connections */
-const dynamoConnections = new DynamoConnections(
-  dynamoDB,
-  DYNAMODB_CONNECTIONS_TABLE,
-);
+const dynamoConnections = new DynamoConnections(dynamoDB, DYNAMODB_CONNECTIONS_TABLE);
 /** DynamoDB DAO rooms */
 const dynamoRooms = new DynamoRooms(dynamoDB, DYNAMODB_ROOMS_TABLE);
 /** DynamoDB signaling-channels DAO */
@@ -61,16 +50,13 @@ const dynamoSignalingChannels = new DynamoSignalingChannels(
  */
 const onSignaling = async (connectionId: string, signaling: Signaling) => {
   const { signalingID } = signaling;
-  const deletedSignalingChannel =
-    await dynamoSignalingChannels.forceDelete(signalingID);
+  const deletedSignalingChannel = await dynamoSignalingChannels.forceDelete(signalingID);
   if (!deletedSignalingChannel) {
     return;
   }
 
   const channelConnectionIds = getChannelConnectionIds(deletedSignalingChannel);
-  const peerConnectionId = channelConnectionIds.find(
-    (id) => id !== connectionId,
-  );
+  const peerConnectionId = channelConnectionIds.find((id) => id !== connectionId);
   if (!peerConnectionId) {
     return;
   }

@@ -8,9 +8,7 @@ import { ReceiveICECandidateSchema } from "./response/receive-ice-candidate";
  * @param websocket WebSocketコネクション
  * @returns 通知ストリーム
  */
-export const notifyIceCandidateReceived = (
-  websocket: WebSocket,
-): Observable<RTCIceCandidateInit> =>
+export const notifyIceCandidateReceived = (websocket: WebSocket): Observable<RTCIceCandidateInit> =>
   fromEvent<MessageEvent>(websocket, "message").pipe(
     map((event) => parseJSON(event.data)),
     map((data) => ReceiveICECandidateSchema.safeParse(data)),

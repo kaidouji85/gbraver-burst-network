@@ -29,12 +29,7 @@ import {
   PrivateMatchRoomID,
 } from "./private-match/private-match";
 import { PrivateMatchRoomImpl } from "./private-match/private-match-room-impl";
-import {
-  LoggedInUserDelete,
-  UserMailGet,
-  UserNameGet,
-  UserPictureGet,
-} from "./user";
+import { LoggedInUserDelete, UserMailGet, UserNameGet, UserPictureGet } from "./user";
 import { WebsocketDisconnect, WebsocketErrorNotifier } from "./websocket";
 
 /** ブラウザSDK */
@@ -131,20 +126,13 @@ class BrowserSDKImpl implements BrowserSDK {
   }
 
   /** @override */
-  async startCasualMatch(
-    armdozerId: ArmdozerId,
-    pilotId: PilotId,
-  ): Promise<BattleSDK> {
+  async startCasualMatch(armdozerId: ArmdozerId, pilotId: PilotId): Promise<BattleSDK> {
     const { signal } = this.#websocketAbortManager.getAbortController();
     const websocket = await this.#getOrCreateWebSocket({ signal });
     const resp = await enterCasualMatch(websocket, armdozerId, pilotId, {
       signal,
     });
-    return createBattleSDKFromBattleStart(
-      resp,
-      websocket,
-      this.#websocketAbortManager,
-    );
+    return createBattleSDKFromBattleStart(resp, websocket, this.#websocketAbortManager);
   }
 
   /** @override */
@@ -157,11 +145,7 @@ class BrowserSDKImpl implements BrowserSDK {
     const resp = await createPrivateMatchRoom(websocket, armdozerId, pilotId, {
       signal,
     });
-    return new PrivateMatchRoomImpl(
-      resp.roomID,
-      websocket,
-      this.#websocketAbortManager,
-    );
+    return new PrivateMatchRoomImpl(resp.roomID, websocket, this.#websocketAbortManager);
   }
 
   /** @override */
@@ -172,22 +156,12 @@ class BrowserSDKImpl implements BrowserSDK {
   ): Promise<BattleSDK | null> {
     const { signal } = this.#websocketAbortManager.getAbortController();
     const websocket = await this.#getOrCreateWebSocket({ signal });
-    const resp = await enterPrivateMatchRoom(
-      websocket,
-      roomID,
-      armdozerId,
-      pilotId,
-      { signal },
-    );
+    const resp = await enterPrivateMatchRoom(websocket, roomID, armdozerId, pilotId, { signal });
     if (resp.action !== "battle-start") {
       return null;
     }
 
-    return createBattleSDKFromBattleStart(
-      resp,
-      websocket,
-      this.#websocketAbortManager,
-    );
+    return createBattleSDKFromBattleStart(resp, websocket, this.#websocketAbortManager);
   }
 
   /** @override */
@@ -228,10 +202,7 @@ class BrowserSDKImpl implements BrowserSDK {
 
     const authSession = await fetchAuthSession();
     const accessToken = authSession.tokens?.accessToken.toString() ?? "";
-    const websocket = await connect(
-      `${this.#websocketAPIURL}?token=${accessToken}`,
-      options,
-    );
+    const websocket = await connect(`${this.#websocketAPIURL}?token=${accessToken}`, options);
     this.#websocketSubscriptions = [
       fromEvent(websocket, "error").subscribe(this.#websocketError),
       fromEvent(websocket, "close").subscribe(this.#websocketError),
@@ -246,8 +217,6 @@ class BrowserSDKImpl implements BrowserSDK {
  * @param websocketAPIURL Websocket APIのURL
  * @returns GブレイバーバーストブラウザSDK
  */
-export async function createBrowserSDK(
-  websocketAPIURL: string,
-): Promise<BrowserSDK> {
+export async function createBrowserSDK(websocketAPIURL: string): Promise<BrowserSDK> {
   return new BrowserSDKImpl(websocketAPIURL);
 }

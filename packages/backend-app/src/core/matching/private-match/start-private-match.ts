@@ -26,10 +26,7 @@ export function startPrivateMatch(
   entries: PrivateMatchEntry[],
   matching: PrivateMatching,
 ): MatchStartResponse {
-  const battle = createBattle([
-    createBattlePlayer(matching[0]),
-    createBattlePlayer(matching[1]),
-  ]);
+  const battle = createBattle([createBattlePlayer(matching[0]), createBattlePlayer(matching[1])]);
   const battleConnections: Connection[] = matching.map((v) => ({
     connectionId: v.connectionId,
     userID: v.userID,

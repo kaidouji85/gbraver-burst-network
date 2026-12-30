@@ -1,8 +1,5 @@
 import { SignalContainer } from "../abort-controller/signal-container";
-import {
-  IssueAuthTokenResponse,
-  IssueAuthTokenResponseSchema,
-} from "./response/issue-auth-token";
+import { IssueAuthTokenResponse, IssueAuthTokenResponseSchema } from "./response/issue-auth-token";
 
 /**
  * 認証トークンを発行する
